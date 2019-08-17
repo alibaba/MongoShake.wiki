@@ -261,3 +261,10 @@ Based on the above numbers, users can adjust the configuration based on differen
 
 ### Q: How to sync data from one MongoDB to several target MongoDB?
 **A**: You can use `kafka` tunnel to receive data from Kafka and then send to several targets. Also, you can start several `mongoshake` to fetch from the source DB, but it'll cost more resources. In this way, the checkpoint position should be modified to prevent being covered by others.
+
+### Q: For some special reasons, I write data into "admin" database, however, "admin" database can't be synced, how to sync collection under "admin" on the source MongoDB to another collection on the target MongoDB?
+**A**: Since v2.0.7, MongoShake add `filter.pass.special.db` so that "admin" database can also be synced, but users should be very careful. Here is our recommendation, assume the user wants to sync "admin.source" to "users.target":
+
+1. set `filter.pass.special.db = admin` to let "admin" database passed.
+2. set `filter.namespace.white = admin.source` to let "admin.source" passed while others namespace filtered. For the current version v2.0.7, "users" should also be added into the white list.
+3. set `transform.namespace = admin.source:users.target` to let "admin.source" from the source to "users.target" on the target.
