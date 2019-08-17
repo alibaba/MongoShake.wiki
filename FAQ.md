@@ -235,7 +235,7 @@ MongoShake has some queues inside, the memory will hit the maximum if all queues
 Here is the default configuration in `v1.4.4` version:
 
 * `FetcherBufferCapacity = 256`
-* `AdaptiveBatchingMaxSize = 16384`
+* `AdaptiveBatchingMaxSize = 16384`. Since v2.0.7, we set the default value to 1024 to lower the memory usage. If the tunnel is `direct`, choose a small value won't decrease the performance a lot. But for others tunnels like `tcp`, `rpc`, `kafka`, set a big value will improve transmission performance.
 * `WorkerBatchQueueSize = 64`
 * `Worker = 8`
 
@@ -244,18 +244,18 @@ My estimation is divided into the following two parts, and we assume the average
 *  For replica set: the calculation formula is: <br>
 PendingQueue: `FetcherBufferCapacity * PipelineQueueLen * 4 = 256 * 64 * 4 = 65536`<br>
 LogsQueue: equal to `PendingQueue: 65536`<br>
-MergeBatch：`AdaptiveBatchingMaxSize * FetcherBufferCapacity = 16384 * 256 = 4194304`<br>
+MergeBatch：`AdaptiveBatchingMaxSize * FetcherBufferCapacity = 1024 * 256 = 262144`<br>
 BatchGroup: `Worker * FetcherBufferCapacity = 8 * 256 = 2048`<br>
 WorkerQueue: `WorkerBatchQueueSize * FetcherBufferCapacity * Worker = 131072`<br>
-Totoal memory: `(PendingQueue + LogsQueue + MergeBatch + BatchGroup + WorkerQueue) * 300 = 1.25 Gbytes`<br>
+Totoal memory: `(PendingQueue + LogsQueue + MergeBatch + BatchGroup + WorkerQueue) * 300 = 0.15 Gbytes`<br>
 
 * For sharding, assume we have 3 shards/workers: <br>
 PendingQueue: `FetcherBufferCapacity * PipelineQueueLen * 1 = 256 * 64 * 3 = 49152`<br>
 LogsQueue: equal to `PendingQueue: 49152`<br>
-MergeBatch：`AdaptiveBatchingMaxSize * FetcherBufferCapacity = 16384 * 256 * 3 = 12582912`<br>
+MergeBatch：`AdaptiveBatchingMaxSize * FetcherBufferCapacity = 1024 * 256 * 3 = 786432`<br>
 BatchGroup: `Worker * FetcherBufferCapacity = 3 * 256 = 768`<br>
 WorkerQueue: `WorkerBatchQueueSize * FetcherBufferCapacity * Worker = 64 * 256 * 3 = 49152`<br>
-Totoal memory: `(PendingQueue + LogsQueue + MergeBatch + BatchGroup + WorkerQueue) * 300 = 3.56 Gbytes`<br>
+Totoal memory: `(PendingQueue + LogsQueue + MergeBatch + BatchGroup + WorkerQueue) * 300 = 0.26 Gbytes`<br>
 
 Based on the above numbers, users can adjust the configuration based on different needs. It should be emphasized that users also need to consider golang garbage collection that will increase memory usage to about 1.5 times.
 
