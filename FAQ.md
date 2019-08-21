@@ -48,6 +48,7 @@ Since v2.0.6, MongoShake doesn't throw this error when sync mode is full sync(`s
 
 ### Q: The `sync.mode` is `all`, will MongoShake run full sync again after restart?
 **A**: If checkpoint exists and valid which means the oldest oplog is less than the checkpoint, the MongoShake will only run increase sync. If not, MongoShake will run full sync again, after that, increase sync will be run.
+So, If users still want to run full sync but the checkpoint exists, checkpoint(default is `mongoshake.ckpt_default`) should be deleted manually.
 
 ### Q: What does "CheckpointOperation updated is not suitable. lowest [0]. current [xxxx]. reason : no candidates ack values found" log means?
 **A**: This usually happens when MongoShake just starts and there is no Oplog generated on the source MongoDB.
