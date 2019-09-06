@@ -10,7 +10,7 @@ If you have a question that isn't listed below, please create an issue and we wi
 **A**: If the error is about syncer error, please check whether source database can be connected by `mongo` command. If the error is about worker error, please check your tunnel configuration.
 
 ### Q: How to solve the "Oplog Tailer initialize failed: no reachable servers" error?
-**A**: First, you should check your MongoDB is reachable. If you only configure single node in your `mongo_urls`, this error also happens. We highly recommand to configure whole MongoDB address that includes primary, secondary and hidden no matter replicaSet or Sharding in your `mongo_urls`, but if you insist on doing that, please check out this [issue](https://github.com/alibaba/MongoShake/issues/20) to modify the source code and rebuild.
+**A**: First, you should check your MongoDB is reachable. If you only configure single node in your `mongo_urls`, this error also happens. We highly recommand to configure whole MongoDB address that includes primary, secondary and hidden no matter replicaSet or Sharding in your `mongo_urls`, but if you insist on doing that, please set `mongo_connect_mode = standalone` which has been added since v2.0.6.
 
 ### Q: How to solve the "error type[*mgo.QueryError] error[no such cmd: applyOps]" error?
 **A**: `applyOps` in DDL is not supported for sharding.
