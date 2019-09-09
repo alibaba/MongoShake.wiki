@@ -229,6 +229,13 @@ func (er *ExampleReplayer) handler() {
 * Increase the host performance like add more CPU, memory.
 * Make collection distribute evenly. The performance won't be good if some collections are quite big while others are small.
 
+### Q: I found the synchronization is too fast to affect the normal request of the source database or target database, how to solve this problem?
+**A**: Users can limit the MongoShake pulling speed(`TPS` field) by restful API:
+
+* set TPS to 1000: `curl  -X POST --data '{"TPS": 1000}' 127.0.0.1:9100/sentinel/options`.
+* check TPS: `curl  127.0.0.1:9100/sentinel`.
+* pause the link: `curl  -X POST --data '{"Pause": true}' 127.0.0.1:9100/sentinel/options`
+
 ### Q: MongoShake uses a lot of memory, how to reduce it?
 **A**: Decrease the worker number or reduce the `worker.batch_queue_size`, it can reduce memory but at the same time reduce the synchronization performance.
 
