@@ -56,9 +56,8 @@ So, If users still want to run full sync but the checkpoint exists, checkpoint(d
 ### Q: What does "Conf.Options check failed: replication worker should be equal to count of mongo_urls while multi sources (shard)" means?
 **A**: The shards number must equal to the worker number, after v2.0.4, this is only warning so users can ignore it.
 
-### Q: What does "Conf.Options check failed: storage server should be configured while using mongo shard servers
-" means?
-**A**: `context.storage.url` should set as mongodb-cs address.
+### Q: What does "Conf.Options check failed: storage server should be configured while using mongo shard servers" means?
+**A**: `context.storage.url` should set as mongodb-cs address when source type is sharding.
 
 ### Q: Will MongoShake synchronize the admin collection?
 **A**: No. Both the "admin" and "local" will not be synchronized.
