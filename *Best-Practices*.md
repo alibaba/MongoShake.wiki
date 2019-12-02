@@ -49,11 +49,11 @@ The following functions can be used in combination according to user needs
 ## 3. More complex user scenarios
 ### 3.1 The source is a cluster instance
 1. To migrate or synchronize the Alibaba Cloud cluster instance and need to filter the source orphan documents, the operation steps are as follows:
-1) Apply for a connection address and read-only account for each shard and cs node on the Alibaba Cloud console 
-2) Fill in on mongo_urls Shard's connection address and replica set name. The shard replica set name can be obtained by checking the config.shards table. 
-3) Configure filter.orphan_document = true and enable synchronization.
+1\) Apply for a connection address and read-only account for each shard and cs node on the Alibaba Cloud console 
+2\) Fill in on mongo_urls Shard's connection address and replica set name. The shard replica set name can be obtained by checking the config.shards table. 
+3\) Configure filter.orphan_document = true and enable synchronization.
 
 1. If you want to change the shard key of a table in the cluster instance, you can accept the table name (it cannot be migrated to a new instance). The steps are as follows: 
-1) Create a new table and create the required shard key and index. 
-2) Pay attention to the configuration parameters filter.namespace.white and transform.namespace, and enable full + incremental synchronization. 
-3) Stop the service during the low-peak period of the business, start the service after changing the table name accessed by the application, and observe that no new data is written to the destination database Stop mongoshake
+1\) Create a new table and create the required shard key and index. 
+2\) Pay attention to the configuration parameters filter.namespace.white and transform.namespace, and enable full + incremental synchronization. 
+3\) Stop the service during the low-peak period of the business, start the service after changing the table name accessed by the application, and observe that no new data is written to the destination database Stop mongoshake
