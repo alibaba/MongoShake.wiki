@@ -1,6 +1,6 @@
 Starting from version 2.2, MongoShake can support replica set-> replica set, replica set-> cluster, cluster-> replica set, cluster-> cluster, and the source and destination instances can be the same instance
 
-## 1.Feature list
+## 1. Feature list
 The following functions can be used in combination according to user needs
 
 ### 1.1 The source is a replica set instance
