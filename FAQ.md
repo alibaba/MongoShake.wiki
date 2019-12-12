@@ -123,6 +123,12 @@ context.start_position = 2000-01-01T00:00:01Z
 ```
 When starting for the first time, MongoShake checks the checkpoint in the `mongoshake.ckpt_default` collection which is definitely empty. So MongoShake starts syncing begin with the time: `2000-01-01T00:00:01Z`. After 3 minutes, MongoShake updates new checkpoint into `mongoshake.ckpt_default` collection, assume the time is `2018-09-01T00:00:01Z`. Once MongoShake restarts, it'll check the checkpoint again, this time MongoShake will start syncing data begin with the time `2018-09-01T00:00:01Z`.
 
+### Q: I find the ack(`lsn_ack.time`) keeps going while the checkpoint(`lsn_ckpt.time`) isn't, how to solve this problem?
+**A**: The `lsn_ack.time` keeps increasing means the target writing is OK, the checkpoint is updated periodically, so if the checkpoint hasn't been updated for a long time, there must be some problems. Users should go through the log to find the problem, e.g., this happens if the user does not have write permission of checkpoint: 
+```
+[WARN] [collector.(*OplogSyncer).checkpoint:64] CheckpointOperation updated is not suitable. lowest [6769220508375318558]. current [6769212060174647296]. reason : not authorized on mongoshake to execute command { update: "ckpt_default_singapore_12_12", writeConcern: { getLastError: 1 }, ordered: true, $db: "mongoshake" }
+```
+
 ### Q: If I both have the checkpoint(stores in `mongoshake.ckpt_default` by default) and `context.start_position`, which one will be used?
 **A**: `context.start_position` only works when the checkpoint isn't exists.
 
