@@ -53,11 +53,14 @@ So, If users still want to run full sync but the checkpoint exists, checkpoint(d
 ### Q: What does "CheckpointOperation updated is not suitable. lowest [0]. current [xxxx]. reason : no candidates ack values found" log means?
 **A**: This usually happens when MongoShake just starts and there is no Oplog generated on the source MongoDB.
 
-### Q: What does "Conf.Options check failed: replication worker should be equal to count of mongo_urls while multi sources (shard)" means?
+### Q: What does "Conf.Options check failed: replication worker should be equal to count of mongo_urls while multi-sources (shard)" mean?
 **A**: The shards number must equal to the worker number, after v2.0.4, this is only warning so users can ignore it.
 
 ### Q: What does "Conf.Options check failed: storage server should be configured while using mongo shard servers" means?
 **A**: `context.storage.url` should set as mongodb-cs address when source type is sharding.
+
+### Q: How to solve the "oplog syncer internal error: get next oplog failed. release oplogsIterator, invalid cursor" error?
+**A**: It usually means the cursor that used to scan the source oplog collection is likely time out, so mongoshake will release this cursor and try to rebuild cursor again. Make sure the source MongoDB and networking status are OK and then try to restart mongoshake again.
 
 ### Q: Will MongoShake synchronize the admin collection?
 **A**: No. Both the "admin" and "local" will not be synchronized.
