@@ -1,4 +1,4 @@
-本文介绍如何使用MongoShake把数据推到kafka以及从kafka里面消费数据。
+本文介绍如何使用MongoShake把数据推到异步通道，主要是kafka以及从kafka里面消费数据，tcp/rcp/file等通道请见文章最后。
 
 在配置文件中tunnel相关的参数采用下面配置可以使得数据写入到kafka：
 ```
