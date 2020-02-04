@@ -30,7 +30,8 @@ Body部分主要是一批聚合的oplog，格式是bson。
 对于写入kafka中的数据，不再是一个批量聚合的数据，也没有Header内容，一条kafka message就是一条oplog，用户可以勾选模式是raw，json，bson。其中raw模式仍然沿用v1.4版本的格式，json表示把数据以json形式打印，bson就是原始的mongodb oplog的格式。
 这种处理的优点就是把以前需要由receiver对接的格式，改为直接对接，从而少了一个receiver，也不需要用户额外开发，降低开源用户的使用成本。
 * 原来处理模式：MongoDB->MongoShake->Kafka->receiver->下游组件
-* 目前的木事：MongoDB->MongoShake->Kafka->下游组件
+* 目前的模式：MongoDB->MongoShake->Kafka->下游组件。
+
 缺点就是，传输的性能降低了，包括读、写kafka，不过考虑到kafka本身性能还可以，即使用户的流量大，写kafka不太会可能成为瓶颈。
 
 ### 其他通道rpc/tcp/file
@@ -38,7 +39,7 @@ Body部分主要是一批聚合的oplog，格式是bson。
 目前只实现了kafka的优化，对于其他通道如rpc/tcp/file等模式，还是沿用header+body的模式。原因如下：
 * 对于rpc来说，本身就需要借助net.rpc的传输，接收端也必须是golang，所以用户还是需要自己写一个recevier对接（否则会很繁琐）。
 * 对于tcp来说，本身传输就需要受控制，比如最简单的需要要一个Length+Oplog的编码格式，这样用户还是需要自己去解析，所以没有必要。
-* 对于file来说，开源用户的场景会比较少，也有部分用户目前采用这种模式，也是用的receiver对接。所以暂时不做处理。
+* 对于file来说，开源用户的场景会比较少，也有部分用户采用这种模式，也是用的receiver对接。所以暂时不做处理。
 
 ### 总结
 raw格式能够最大程度的提高性能，但是需要用户有额外部署receiver的成本。json和bson格式能够降低用户部署成本，直接对接kafka即可消费，相对于raw来说，带来的性能损耗对于大部分用户是能够接受的。
