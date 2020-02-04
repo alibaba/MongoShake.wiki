@@ -4,7 +4,7 @@
 ```
 tunnel = kafka
 tunnel.address = topic_test@127.0.0.1:9092
-tunnel.message = raw #在2.2.1版本中开始支持
+tunnel.message = raw或者json或者bson
 ```
 其中`tunnel.address`表示kafka的地址，`@`前面的是topic，`tunnel.message`表示数据封装的类型，从v2.2.1版本开始支持，共有如下三种类型：
 * raw。默认类型，采用聚合模式写入，一条kafka message里面包括多条oplog，详见下文。用户如果消费需要先拆解头部字段，然后再是body。考虑到用户处理比较复杂，我们从v1.4版本开始提供了receiver，用户可以用receiver对接，从kafka消费数据并解析。receiver里面我们给了示例代码，用户可以参考[wiki](https://github.com/alibaba/MongoShake/wiki/FAQ#q-how-to-connect-to-different-tunnel-except-direct)的说明，对照receiver代码进行修改。
