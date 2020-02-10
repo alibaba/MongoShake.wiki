@@ -20,7 +20,7 @@ If you have a question that isn't listed below, please create an issue and we wi
 Since v2.0.6, MongoShake doesn't throw this error when sync mode is full sync(`sync_mode = document`).
 
 ### Q: How to solve the "target mongo server connect failed: no reachable servers" error?
-**A**: Firstly, users should check whether the target mongodb can be connected. Secondly, the target mongodb role must be `primary`, while `hidden`, `secondary` or `other` can not work. Please note: password shouldn't contain '@'.
+**A**: Firstly, users should check whether the target mongodb can be connected. Secondly, the target mongodb role must be `primary`, while `hidden`, `secondary` or `other` can not work. Please note: password shouldn't contain '@', username shouldn't contain ':'.
 
 ### Q: How to solve the "oplog syncer internal error: current starting point[6672853605600460800] is bigger than the newest" error?
 **A**: It means the newest oplog timestamp is smaller than given. The start point is given by uint64 type, use `6672853605600460800 >> 32` to compare this timestamp to the newest oplog. Generally speaking, the value of `context.start_position` in your configuration is too big.
