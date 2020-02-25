@@ -107,6 +107,9 @@ So, If users still want to run full sync but the checkpoint exists, checkpoint(d
 ### Q: What does "smallest candidates is zero" log means?
 **A**: It means one of the workers return ack 0, this only happens when no data sync or MongoShake just entered incremental synchronization. If this error happens for a long time, something must be wrong so users should check the MongoShake status.
 
+### Q: What does "syncer default-0 load checkpoint queryTs[Timestamp(1582304516, 305)] is less than oldTs[Timestamp(1582304698, 152)], this error means user's oplog collection size is too small or document replication continues too long]" means?
+**A**: This error usually happens when MongoShake just finished full-sync and begin incremental-sync, the oplog was lost on the source MongoDB. For example, the MongoShake full-sync start time is A, finish time is B, and then incremental-sync starts, it will try to fetch oplog start from A. So once A is purged on the source MongoDB oplog collection(`local.oplog.rs`), this error happens. Users can check use `rs.printReplication()` to check. The way to solve this problem is increasing the oplog collection size. Users can also enable `full_sync.oplog_store_disk` to store oplog on local disk in full sync stage since v2.4.
+
 ### Q: Does mongoshake support strict consistency of oplog?
 **A**: No, when `shard_key` is `auto/collection`, mongoshake supports sequential consistency which means in the same namespace(`ns`), the sequence can be guaranteed. If `shard_key` is `id`, mongoshake supports eventual consistency.
 
