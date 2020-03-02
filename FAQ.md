@@ -6,6 +6,9 @@ If you have a question that isn't listed below, please create an issue and we wi
 ### Q: Which logs need to be processed by the users?
 **A**: Error log[EROR] and critical log[CRIT] must be solved by users while [DEBG], [INFO] and [WARN] can be ignore.
 
+### Q: What account permissions does MongoShake require?
+**A**: For full-sync, MongoShake needs the reading permission of every database. For incremental, MongoShake needs reading permission of `local` database and writing permission of `mongoshake` database.
+
 ### Q: How to solve the "Oplog Tailer initialize failed" error?
 **A**: If the error is about syncer error, please check whether source database can be connected by `mongo` command. If the error is about worker error, please check your tunnel configuration.
 
