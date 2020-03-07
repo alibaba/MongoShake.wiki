@@ -8,7 +8,7 @@ tunnel.message = raw或者json或者bson
 ```
 其中`tunnel.address`表示kafka的地址，`@`前面的是topic，`tunnel.message`表示数据封装的类型，从v2.2.1版本开始支持，共有如下三种类型：
 * raw。默认类型，采用聚合模式写入，一条kafka message里面包括多条oplog，详见下文。用户如果消费需要先拆解头部字段，然后再是body。考虑到用户处理比较复杂，我们从v1.4版本开始提供了receiver，用户可以用receiver对接，从kafka消费数据并解析。receiver里面我们给了示例代码，用户可以参考[wiki](https://github.com/alibaba/MongoShake/wiki/FAQ#q-how-to-connect-to-different-tunnel-except-direct)的说明，对照receiver代码进行修改。
-* **json**（推荐）。消息为json格式。考虑到用户可能不熟悉golang语言，加上开发receiver的复杂度，我们从v2.2.1开始提供了json格式，每条kafka message就是一条原生的json格式的oplog，用户**不需要**采用receiver进行对接，而可以直接对接kafka进行消费，消费后以json格式进行解析。
+* **json**（推荐）。消息为json格式。考虑到用户可能不熟悉golang语言，加上开发receiver的复杂度，我们从v2.2.1开始提供了json格式，每条kafka message就是一条原生的json格式的oplog，用户**不需要**采用receiver进行对接，而可以直接对接kafka进行消费，消费后以json格式进行解析。注意这种模式的效率会比较低下，所以如果希望比较高的效率，还是需要用raw模式采用receiver进行对接。
 * bson。消息为bson格式。每条kafka message就是一条原生的bson格式的oplog，同样可以直接对接kafka进行消费，消费后以son格式进行解析。
 
 ## 原理解析
