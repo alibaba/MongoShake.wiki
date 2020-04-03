@@ -26,9 +26,10 @@ Please visit detailed architecture documents including [english version](https:/
 *  [Performance test document](https://github.com/aliyun/mongo-shake/wiki/MongoShake-Performance-Document)
 *  [如何使用kafka-tcp-rpc等异步通道进行数据的发送和消费](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8kafka-tcp-rpc-file%E7%AD%89%E5%BC%82%E6%AD%A5%E9%80%9A%E9%81%93%E8%BF%9B%E8%A1%8C%E6%95%B0%E6%8D%AE%E7%9A%84%E5%8F%91%E9%80%81%E5%92%8C%E6%B6%88%E8%B4%B9)
 * [oplog各字段的解析](https://github.com/alibaba/MongoShake/wiki/oplog%E5%90%84%E5%AD%97%E6%AE%B5%E7%9A%84%E8%A7%A3%E6%9E%90)
+* [如何定位MongoShake的性能问题](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E5%AE%9A%E4%BD%8DMongoShake%E7%9A%84%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98)
 
 ## Others:
 *  部分场景实践介绍<br>
-&emsp;&emsp;[实践介绍](https://github.com/alibaba/MongoShake/wiki/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)<br>
+&emsp;&emsp;[部分实践场景介绍](https://github.com/alibaba/MongoShake/wiki/%E9%83%A8%E5%88%86%E5%AE%9E%E8%B7%B5%E5%9C%BA%E6%99%AF%E4%BB%8B%E7%BB%8D)<br>
 &emsp;&emsp;[Practices Scenarios](https://github.com/alibaba/MongoShake/wiki/Best-Practices)
 
