@@ -28,7 +28,7 @@ Please visit detailed architecture documents including [english version](https:/
 * [oplog各字段的解析](https://github.com/alibaba/MongoShake/wiki/oplog%E5%90%84%E5%AD%97%E6%AE%B5%E7%9A%84%E8%A7%A3%E6%9E%90)
 
 ## Others:
-*  部分场景实践介绍
+*  部分场景实践介绍<br>
 &emsp;&emsp;[实践介绍](https://github.com/alibaba/MongoShake/wiki/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)<br>
 &emsp;&emsp;[Practices Scenarios](https://github.com/alibaba/MongoShake/wiki/Best-Practices)
 
