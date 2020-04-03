@@ -29,6 +29,6 @@ Please visit detailed architecture documents including [english version](https:/
 
 ## Others:
 *  部分场景实践介绍
-&emsp;&emsp;[实践介绍](https://github.com/alibaba/MongoShake/wiki/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)
+&emsp;&emsp;[实践介绍](https://github.com/alibaba/MongoShake/wiki/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5)<br>
 &emsp;&emsp;[Practices Scenarios](https://github.com/alibaba/MongoShake/wiki/Best-Practices)
 
