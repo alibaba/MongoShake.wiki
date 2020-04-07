@@ -135,7 +135,7 @@ vinllen@~/code/MongoShake$ curl -s  http://127.0.0.1:9101/progress | python -m j
 ```
 
 ### 1.2 sentinel控制
-需要注意的是，全量阶段的限速不是严格按照用户给定的速率进行限制，而是按照配置文件中`full_sync.reader.document_batch_size`的倍速限制。举个例子：
+当前sentinel仅提供限速机制。需要注意的是，全量阶段的限速不是严格按照用户给定的速率进行限制，而是按照配置文件中`full_sync.reader.document_batch_size`的倍速限制。举个例子：
 * 配置100，意味着限速128
 * 配置128，意味着限速128
 * 配置129，意味着限速256
@@ -155,13 +155,19 @@ vinllen@~/code/MongoShake$ curl -s 127.0.0.1:9101/sentinel | python -m json.tool
 vinllen@~/code/MongoShake$ curl -X POST --data '{"TPS":1000}' 127.0.0.1:9101/sentinel/options
 {"sentinel":"success"}
 ```
-再次查看是否生效：
+再次查看配置是否生效：
 ```
 vinllen@~/code/MongoShake$ curl -s 127.0.0.1:9101/sentinel | python -m json.tool
 {
     "TPS": 1000
 }
 ```
+具体当前的同步速率请查看日志层面提供的tps参数，例如下面这个tps是384:
+```
+[17:57:02 CST 2020/04/07] [INFO] (mongoshake/common.(*ReplicationMetric).startup.func1:175) [name=zz-186-replica-3177x, stage=full, get=616833, tps=384]
+```
+
+**注意：如果不需要限速请设置为0，不要设置一个过大的值，这将会消耗大量CPU资源。**
 
 ## 2. 增量监控
 &emsp;&emsp;用户可以通过curl对应`incr_sync.http_port`（v2.4.1开始）或者`http_profile`（v2.4.1之前）的值来进行查看，目前提供了以下几个接口，关于各个角色worker, executor, persister大家可能比较困惑，请参考内部架构介绍。
