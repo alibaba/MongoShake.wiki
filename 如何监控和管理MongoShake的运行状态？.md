@@ -178,6 +178,7 @@ vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/repl | python -m json.t
     "who": "mongoshake" // id
 }
 ```
+如果lsn_ckpt长期没有更新，跟now的时间越来越大，那么通常证明同步有异常了，要么是写流量过大导致差距变大，要么是同步中断了。对于3.4以后的版本，即使没有写入，也会定期产生noop oplog推动lsn_ckpt，但对于3.4以前，如果长期没写入，这个差距越来越大是正常现象。
 
 ### 2.2 queue
 syncer内部的队列使用情况。
