@@ -100,7 +100,7 @@ vinllen@~/code/MongoShake$ curl -s  http://127.0.0.1:9101/conf | python -m json.
 1. conf。展示配置文件信息。
 2. progress。展示全量同步的进度。
 3. index。索引同步情况。（暂未开放）
-3. sentinel。同步的速度和限速控制。（暂未开放）
+4. sentinel。控制全量运行，目前仅开放限速。
 
 ### 1.1 progress同步进度展示。
 下面是一个同步进度的展示，具体说明请查看注释：
@@ -131,6 +131,35 @@ vinllen@~/code/MongoShake$ curl -s  http://127.0.0.1:9101/progress | python -m j
         "zz.x": "100.00% (42/42)",
         ... // 省略部分
     }
+}
+```
+
+### 1.2 sentinel控制
+需要注意的是，全量阶段的限速不是严格按照用户给定的速率进行限制，而是按照配置文件中`full_sync.reader.document_batch_size`的倍速限制。举个例子：
+* 配置100，意味着限速128
+* 配置128，意味着限速128
+* 配置129，意味着限速256
+* 配置1000，意味着限速1024
+
+#### 查看sentinel
+用户可以先查看一下当前的sentinel配置
+```
+vinllen@~/code/MongoShake$ curl -s 127.0.0.1:9101/sentinel | python -m json.tool
+{
+    "TPS": 0 // 默认0表示不限速，非0表示启用限速
+}
+```
+#### 配置sentinel
+比如把限速0放开到1000：
+```
+vinllen@~/code/MongoShake$ curl -X POST --data '{"TPS":1000}' 127.0.0.1:9101/sentinel/options
+{"sentinel":"success"}
+```
+再次查看是否生效：
+```
+vinllen@~/code/MongoShake$ curl -s 127.0.0.1:9101/sentinel | python -m json.tool
+{
+    "TPS": 1000
 }
 ```
 
