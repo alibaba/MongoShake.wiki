@@ -185,9 +185,9 @@ vinllen@~/code/MongoShake$ curl -s 127.0.0.1:9101/sentinel | python -m json.tool
 ```
 vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/repl | python -m json.tool
 {
-    "logs_get": 2, // 拉取的oplog的总个数
-    "logs_repl": 0,  // 尝试写入目的端的总个数
-    "logs_success": 0, // 成功写入的个数
+    "logs_get": 2, // 拉取的oplog的oplog总个数
+    "logs_repl": 0,  // 尝试写入目的端的oplog总个数
+    "logs_success": 0, // 成功写入的oplog个数
     "lsn": { // 已经拉取的checkpoint位点（不一定写入）
         "time": "1970-01-01 08:00:00", // 1970-01-01这个时间点是初始时间，表示还没有数据写入
         "ts": "0",
@@ -209,7 +209,7 @@ vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/repl | python -m json.t
     },
     "replset": "zz-186-replica-3177x", // 源端的名字
     "tag": "improve-2.4.1,6badf6dfa00ebc0fc1a34e4864814733c5849daf,release,go1.10.8,2020-04-03_18:19:37", // 当前MongoShake代码版本信息
-    "tps": 0, // 同步的速率qps
+    "tps": 0, // 同步的oplog速率qps
     "who": "mongoshake" // id
 }
 ```
