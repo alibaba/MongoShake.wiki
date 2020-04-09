@@ -321,8 +321,8 @@ vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/worker | python -m json
 ]
 ```
 
-### 2.4 executor
-写入到mongodb的统计，一个executor对应一个worker。(2.4版本以后开放)
+### 2.4 executor (2.4版本以后开放)
+写入到mongodb的统计，一个executor对应一个worker，默认情况下（incr_sync.shard_key = collection），一个表的同步只会写到一个executor，但是一个executor可能对应多个表。
 ```
 vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/executor | python -m json.tool
 [
