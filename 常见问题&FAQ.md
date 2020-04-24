@@ -2,32 +2,102 @@
 
 ## 1. 常见问题
 
+#### Q: mongoshake是否会同步config, local, admin库？
+**A**: 不会同步。如果用户一定要把admin的库同步到别的，那么可以通过命名转换功能（配置transform.namespace）把admin库同步到别的数据库，同时配置filter.pass.special.db参数：
+
+1. filter.pass.special.db = admin
+2. transform.namespace = admin.abc:target.abc # 把admin库下面的abc同步到target库的abc
+
+#### Q: 从MongoDB同步到MongoDB发现全量阶段目的端MongoDB压力过大怎么办？
+**A**: 用户可以降低全量同步配置replayer的相关参数，以降低目的端压力。
+
+#### Q: 从MongoDB同步到MongoDB发现全量阶段同步时间过久，怎么办？
+**A**: 用户可以定位一下看看目的慢的原因是什么，正常情况下可以提高全量配置replayer的相关参数，以提高全量同步的性能。但也有可能，问题的瓶颈是源端/网络端/通道cpu，内存等压力过高，都是有可能的。
+
+#### Q: 增量同步效率很低，怎么办?
+**A**: 用户首先要确认是否真的是同步效率低，是否本身源端写入数据量就很少。另外，启用命名空间转换(`transform.namespace`)将会**极大**的降低同步性能，谨慎建议开启。
+
+#### Q: 如何查看监控？如果配置限速？如何查看运行指标？
+**A**: 请查看[如何监控和管理MongoShake的运行状态?](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)
+
+#### Q: 到底什么是checkpoint？
+**A**: checkpoint是记录增量同步的位点情况，mongoshake的启动就是根据这个位点来进行的，比如我们已经同步到10点钟了，那么这个时候挂掉了，如果没有位点，那么只能从头开始拉，位点的意义就是在于断点续传。在mongoshake中，位点信息是以64位时间戳来标记的（ts字段，准确的说是32位时间戳+计数），如果发生挂掉重启，那么会从源库的oplog表中寻找这个位点，并从此开始往后进行同步。<br>
+到这里，用户可能会问，那么mongoshake里面位点是存储在哪里的？存储的位置就是取决于用户context的相关配置，以副本集为例，checkpoint是存储于源库的mongoshake库的ckpt_default表，其大概内容长这个样子：<br>
+```
+rszz-4.0-2:PRIMARY> use mongoshake
+switched to db mongoshake
+rszz-4.0-2:PRIMARY> show collections
+ckpt_default
+rszz-4.0-2:PRIMARY> db.ckpt_default.find()
+{ "_id" : ObjectId("3d75e8b872d91278c3be0cc9"), "name" : "rszz-4.0-2", "ckpt" : Timestamp(1566556865, 196096) }
+```
+其中ckpt对应的field就是checkpoint。<br>
+用户可能还会问，那么mongoshake的checkpoint是怎么存储的，什么时候会存储？答案是，checkpoint是定期存储的，如果有数据同步，那么checkpoint的更新会很频繁（秒级别）；如果没有数据同步，比如这个时候用户源端就是没有写入，那么默认是分钟级别更新一次心跳checkpoint。假设mongoshake数据位点记录是10:00:00，但是数据已经同步到10:00:10，这个时候mongoshake挂掉了，下次会从10:00:00重新开始同步，由于DML本身具有幂等性，数据的重复回放是OK的。那么用户可能会问，DDL怎么办？参考下面问题。<br>
+
+#### Q: 如何同步DDL？DDL能保证幂等性吗？
+**A**: 设置`replayer.dml_only = false`（v2.4.0之后是`filter.ddl_enable = true`）可以同步DDL。DDL不能保证幂等性。在mongoshake里面，如果发现是DDL语句，会卡一个全局的barrier，让当前DDL语句同步，然后再卡一个全局barrier，等当前DDL语句同步完成，再接着并发同步接下来的oplog，barrier的卡锁伴随着checkpoint的强制刷新。但是由于DDL同步和checkpoint的刷新并不是一个院子操作，如果用户恰好在同步DDL完成和checkpoint刷新之间，进程挂掉了，那么没有办法，重启以后肯定会持续报错，用户需要手动运维解决，比如跳过这个DDL，或者目的端近些一个反向操作（原来DDL是建库，需要进行删除库；原来是建索引，需要进行删索引操作）。但是，这个概率很低。
+
+#### Q: mongoshake碰到同步出错的情况，会跳过这个错误，继续同步吗？
+**A**: 不会，会持续报错，用户需要关注日志的运行情况。
+
+#### Q: 全量同步是否会同步索引？
+**A**: 2.1以下版本，目前会同步索引，先是全量同步，全量同步完毕后会建前台索引；2.4版本开始提供索引配置项full_sync.create_index：
+* none：表示不创建所以。
+* background：全量同步前创建后台索引。
+* foreground: 全量同步完毕后创建前台索引。
+
+#### Q: 选择all模式同步，如果挂掉以后重启，是否会重新发起一次全量同步？进入增量阶段，是否要修改为oplog增量模式，然后再重启？
+**A**: 先全量同步，全量同步完毕会写入checkpoint，然后进行增量同步，增量同步阶段会不断更新checkpoint。对于mongoshake来说，是否进行全量同步取决于checkpoint，如果checkpoint存在且合法，那么只会进入增量同步；否则，会先进行全量同步，然后是增量。那么checkpoint怎么知道是存在的，就是`checkpoint.storage.url`里面的参数的位置决定；那么怎么知道checkpoint是合法的？如果最老的oplog的时间位点小于checkpoint，那么就是合法的，证明增量能接上。
+
+#### Q: 我的数据量很大，几百G/几个T/几十个T，all模式同步有什么要注意的地方？
+**A**: 最需要注意的就是，全量同步完毕，增量能否接上。mongoshake是根据oplog的位点来决定全量结束是否要进行增量，如果全量花了2天，但是oplog表只能存储1天，那么全量同步完毕以后mongoshake就会报错退出，这是因为增量的位点丢失了。所以如果全量很大，同步时间势必很久，那么就需要放大oplog的表的大小以维持增量oplog。<br>
+其他还需要注意的就是压力问题，如何选取适当的参数应对对于源端/目的端的压力，减少对业务的影响。用户也可以决定从一个hidden结点，护着一个独立的secondary结点进行拉取。<br>
+
+#### Q: 目前mongoshake有校验工具吗?
+**A**: 目前script下面有个comparison.py的全量校验脚本校验数据的一致性。那么如何进行增量的校验呢？目前还没有，敬请期待。
+
+#### Q: sharding模式同步有啥需要注意的吗？
+**A**: 如果源端是sharding，那么目前需要关闭balancer，v2.4版本开始，我们支持了不关闭balancer：通过change stream对接。但本身change stream的同步效率相比于oplog来说会低不少，另外DDL操作目前也只有有限的几种支持。
+
+#### Q: 我把数据写入到kafka，怎么从kafka中拉取数据，发现直接拉取出现乱码
+**A**: 请参考[如何使用kafka tcp rpc file等异步通道进行数据的发送和消费](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8kafka-tcp-rpc-file%E7%AD%89%E5%BC%82%E6%AD%A5%E9%80%9A%E9%81%93%E8%BF%9B%E8%A1%8C%E6%95%B0%E6%8D%AE%E7%9A%84%E5%8F%91%E9%80%81%E5%92%8C%E6%B6%88%E8%B4%B9)
+
+#### Q: 我发现mongoshake建立以后对源端性能有所影响，出现了一些慢查询。
+**A**: 目前全量阶段由于是扫表等操作，会对源端产生一些影响。增量阶段，正常情况影响很小，因为目前oplog找对应ts是二分模式。如果用户真的发现还有性能问题，请在github issue上面进行反馈。
+
+#### Q: 是否可以把一个MongoDB同步到多个MongoDB？
+**A**: 可以，需要启动多个mongoshake。对于不同的mongoshake，可以修改写入不同地方的checkpoint即可（比如表名修改一下），或者直接修改不同的collector.id。此外，需要注意的是，同一个目录下启动多个mongoshake，如果collector.id相同，是无法启动成功的。参考：https://github.com/alibaba/MongoShake/wiki/FAQ#q-how-to-sync-data-from-one-mongodb-to-several-target-mongodb
+
+#### Q: 开源MongoDB版本是否支持双向同步？
+**A**: 不支持，只有2边都是云上版本才支持，而且必须源端和目的端都是云上版本。
+
+---
 ## 2. 报错问题处理
 
-## Q: 报错"Oplog Tailer initialize failed"
+#### Q: 报错"Oplog Tailer initialize failed"
 **A**: 请查看具体报错细节，如果是关于源端mongodb的，请检测源端mongodb的连通性。如果是关于worker的，请检测tunnel的配置，tunnel地址是否可连通。
 
-## Q: 报错"Oplog Tailer initialize failed: no reachable servers"
+#### Q: 报错"Oplog Tailer initialize failed: no reachable servers"
 **A**: 请先检查mongodb的连通性；如果源端是单节点配置比如hidden结点，但是`mongo_connect_mode`是默认的那么也会报错，此时需要改为`standalone`，我们建议把整个集群都配置上以防止切换情况发生。
 
-## Q: 报错"error type[*mgo.QueryError] error[no such cmd: applyOps]"
+#### Q: 报错"error type[*mgo.QueryError] error[no such cmd: applyOps]"
 **A**: 这表明拉取的oplog里面有applyOps信息，但目前applyOps对于目的是集群版的暂未支持。
 
-## Q: 报错"Oplog Tailer initialize failed: no oplog ns in mongo"
+#### Q: 报错"Oplog Tailer initialize failed: no oplog ns in mongo"
 **A**: 通常，这个是权限不够；此外，还需要检查一下oplog是否存在，尤其单节点的情况；另外，如果是sharding，给的地址需要是shard的地址而不是mongos，连接串格式需要按照如下进行配置：`mongodb://user1:passwd1@10.1.1.1:20011,10.1.1.2:20112;mongodb://user2:passwd2@10.1.2.1:20011,10.1.2.2:20112`。
 此外，如果是单节点，但是同步模式是document全量同步，那么v2.0.6以后的版本不会抛这个错误。
 
-## Q: 报错"oplog syncer internal error: current starting point[6672853605600460800] is bigger than the newest"
+#### Q: 报错"oplog syncer internal error: current starting point[6672853605600460800] is bigger than the newest"
 **A**: 这表明checkpoint地址比目前mongodb有的最新的oplog还新，这是不允许的。
 
-## Q: <span id="duplicate_key">报错"duplicate key"</span>
+#### Q: <span id="duplicate_key">报错"duplicate key"</span>
 **A**: 可以启用`replayer.executor.upsert`和`replayer.executor.insert_on_dup_update`。但通常，用户最好先检查一下这个原因，mongoshake同步不会产生这个问题。另外，对于sharding的情况，不建议开启这个参数，将可能会引发[错误](https://github.com/alibaba/MongoShake/issues/196)。
 
-## Q: 报错"ns {xx yy} to be synced already exists in dest mongodb"
-**A**: 这个错误发生在全量同步阶段，表示表已经在目的库存在了，这个时候用户要么自己删除表，要么启用`replayer.collection_drop`参数进行删除。
+#### Q: 报错"ns {xx yy} to be synced already exists in dest mongodb"
+**A**: 这个错误发生在全量同步阶段，表示表已经在目的库存在了，这个时候用户要么自己删除表，要么启用`replayer.collection_drop`参数（v2.4以后改名为`full_sync.collection_exist_no_drop = false`）进行删除。
 
-## Q: 报错"An upsert on a sharded collection must contain the shard key"
+#### Q: 报错"An upsert on a sharded collection must contain the shard key"
 **A**: 请参考[duplicate key](#duplicate_key)
 
-## Q: 运行对比脚本报错"Reserved characters such as ':' must be escaped according RFC 2396. An IPv6 address literal must be enclosed in '[' and ']' according to RFC 2732."
+#### Q: 运行对比脚本报错"Reserved characters such as ':' must be escaped according RFC 2396. An IPv6 address literal must be enclosed in '[' and ']' according to RFC 2732."
 **A**: `--src`和`--dest`需要以`mongodb://`开头：`--src=mongodb://username:password@primaryA,secondaryB,secondaryC`
