@@ -6,7 +6,7 @@ Please visit detailed architecture documents including [english version](https:/
 ## First usage:
 *  FAQ：<br>
 &emsp;&emsp;[english FAQ](https://github.com/aliyun/mongo-shake/wiki/FAQ)；<br>
-&emsp;&emsp;[中文FAQ（只记录错误处理，详见英文FAQ）](https://github.com/alibaba/MongoShake/wiki/FAQ%E4%B8%AD%E6%96%87)
+&emsp;&emsp;[常见问题&FAQ](https://github.com/alibaba/MongoShake/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98&FAQ)
 *  introduction: <br>
 &emsp;&emsp;[english document](https://github.com/aliyun/mongo-shake/wiki/MongoShake-Detailed-Documentation)；<br>
 &emsp;&emsp;[中文文档](https://yq.aliyun.com/articles/603329)<br>
