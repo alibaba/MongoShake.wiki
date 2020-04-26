@@ -74,6 +74,9 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 #### Q: 多个mongodb同步到一个mongodb，如果存在冲突，能否覆盖重复Key或者忽略重复的key？
 **A**: 可以。v2.4版本支持full_sync.collection_exist_no_drop，可以进行启用。
 
+#### Q: 开源版本是否支持双向同步？
+**A**: 不支持，只有阿里云云上MongoDB的副本集，以及关闭balancer的集群版才支持双向同步。
+
 ---
 ## 2. 报错问题处理
 
