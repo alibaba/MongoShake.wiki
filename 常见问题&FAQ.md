@@ -71,6 +71,9 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 #### Q: 开源MongoDB版本是否支持双向同步？
 **A**: 不支持，只有2边都是云上版本才支持，而且必须源端和目的端都是云上版本。
 
+#### Q: 多个mongodb同步到一个mongodb，如果存在冲突，能否覆盖重复Key或者忽略重复的key？
+**A**: 可以。v2.4版本支持full_sync.collection_exist_no_drop，可以进行启用。
+
 ---
 ## 2. 报错问题处理
 
