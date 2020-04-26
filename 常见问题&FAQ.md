@@ -75,23 +75,26 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 ## 2. 报错问题处理
 
 #### Q: 报错"Oplog Tailer initialize failed"
-**A**: 请查看具体报错细节，如果是关于源端mongodb的，请检测源端mongodb的连通性。如果是关于worker的，请检测tunnel的配置，tunnel地址是否可连通。
+**A**: 请查看具体报错细节，如果是关于源端mongodb的，请检测源端mongodb的连通性以及权限控制。如果是关于worker的，请检测tunnel的配置，tunnel地址是否可连通。<br>
+另外，密码中间不能包含'@'，否则也可能会报错。
 
 #### Q: 报错"Oplog Tailer initialize failed: no reachable servers"
-**A**: 请先检查mongodb的连通性；如果源端是单节点配置比如hidden结点，但是`mongo_connect_mode`是默认的那么也会报错，此时需要改为`standalone`，我们建议把整个集群都配置上以防止切换情况发生。
+**A**: 请先检查mongodb的连通性和权限是否已经给到位；如果源端是单节点配置比如hidden结点，但是`mongo_connect_mode`是默认的那么也会报错，此时需要改为`standalone`，我们建议把整个集群都配置上以防止切换情况发生。<br>
+另外，密码中间不能包含'@'，否则也可能会报错。
 
 #### Q: 报错"error type[*mgo.QueryError] error[no such cmd: applyOps]"
-**A**: 这表明拉取的oplog里面有applyOps信息，但目前applyOps对于目的是集群版的暂未支持。
+**A**: 这表明拉取的oplog里面有applyOps信息，但目前applyOps对于目的是集群版的暂未支持。对于2.4.0-2.4.2的版本，如果源端没有applyOps的oplog，也可能会报这个错，后续我们会进行修复。
 
 #### Q: 报错"Oplog Tailer initialize failed: no oplog ns in mongo"
-**A**: 通常，这个是权限不够；此外，还需要检查一下oplog是否存在，尤其单节点的情况；另外，如果是sharding，给的地址需要是shard的地址而不是mongos，连接串格式需要按照如下进行配置：`mongodb://user1:passwd1@10.1.1.1:20011,10.1.1.2:20112;mongodb://user2:passwd2@10.1.2.1:20011,10.1.2.2:20112`。
+**A**: 通常，这个是权限不够；此外，还需要检查一下oplog是否存在，尤其单节点的情况（单节点没有Oplog）；另外，如果是sharding，给的地址需要是shard的地址而不是mongos，连接串格式需要按照如下进行配置：`mongodb://user1:passwd1@10.1.1.1:20011,10.1.1.2:20112;mongodb://user2:passwd2@10.1.2.1:20011,10.1.2.2:20112`。
 此外，如果是单节点，但是同步模式是document全量同步，那么v2.0.6以后的版本不会抛这个错误。
 
 #### Q: 报错"oplog syncer internal error: current starting point[6672853605600460800] is bigger than the newest"
 **A**: 这表明checkpoint地址比目前mongodb有的最新的oplog还新，这是不允许的。
 
 #### Q: <span id="duplicate_key">报错"duplicate key"</span>
-**A**: 可以启用`replayer.executor.upsert`和`replayer.executor.insert_on_dup_update`。但通常，用户最好先检查一下这个原因，mongoshake同步不会产生这个问题。另外，对于sharding的情况，不建议开启这个参数，将可能会引发[错误](https://github.com/alibaba/MongoShake/issues/196)。
+**A**: 如果是增量期间报错，可以启用`replayer.executor.upsert`和`replayer.executor.insert_on_dup_update`。但通常，用户最好先检查一下这个原因，mongoshake同步不会产生这个问题。另外，对于sharding的情况，不建议开启这个参数，将可能会引发[错误](https://github.com/alibaba/MongoShake/issues/196)。<br>
+如果是全量期间报错，可以启用`full_sync.executor.insert_on_dup_update`和`full_sync.executor.filter.orphan_document`，通常是源端孤儿文档导致。
 
 #### Q: 报错"ns {xx yy} to be synced already exists in dest mongodb"
 **A**: 这个错误发生在全量同步阶段，表示表已经在目的库存在了，这个时候用户要么自己删除表，要么启用`replayer.collection_drop`参数（v2.4以后改名为`full_sync.collection_exist_no_drop = false`）进行删除。
@@ -101,3 +104,49 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 
 #### Q: 运行对比脚本报错"Reserved characters such as ':' must be escaped according RFC 2396. An IPv6 address literal must be enclosed in '[' and ']' according to RFC 2732."
 **A**: `--src`和`--dest`需要以`mongodb://`开头：`--src=mongodb://username:password@primaryA,secondaryB,secondaryC`
+
+#### Q: 报错"syncer default-0 load checkpoint queryTs[Timestamp(1582304516, 305)] is less than oldTs[Timestamp(1582304698, 152)], this error means user's oplog collection size is too small or document replication continues too long]"
+**A**: 这个通常发生在全量同步过久以后，增量开始拉取而源端的oplog丢失了。举个例子，比如全量开始的时间是A，全量结束的时间B，那么到B以后，增量的oplog将会从A时间点开始拉取，如果源端A时间点对应的oplog不存在了（用户可以通过`rs.printReplication`查看源端最老的oplog是否大于A），就会报这个错误。通常的解决方式是，扩大`local.oplog.rs`表的大小，或者提高全量同步的速度（比如提高并发数）。<br>
+
+#### Q: log打印"smallest candidates is zero"是什么意思？
+**A**: 这个并不是报错，通常出现在刚启动的时候，并且源端没有数据写入的情况，过一段时间就会消失。如果这个日志长期存在，并且源端的确有写入，那么就有问题了，请在issue上面进行反馈。
+
+#### Q: 报错“target mongo server connect failed: no reachable servers”
+**A**: 用户需要先检查目的端的连通性，目的端给的连接串**必须**包含primary角色。<br>
+另外，密码中间不能包含'@'，否则也可能会报错。
+
+#### Q: 报错“oplog syncer internal error: current starting point[6672853605600460800] is bigger than the newest”
+**A**: 启动的时间大于源端最新的oplog时间，通常是`context.start_position`配置出错。
+
+#### Q: 报错“Conf.Options check failed: XXX”
+**A**: 配置不合法，请查看具体报错原因进行修改。
+
+#### Q: 报错“oplog syncer internal error: get next oplog failed. release oplogsIterator, invalid cursor”
+**A**: 通常是连接抖动，或者源端主从切换导致，MongoShake本身会进行重试连接，所以不需要太过担心。
+
+#### Q: 报错“oplog collection capped error, users should fix it manually”
+**A**: 可能是同步速度过慢，源端的写入速度大于MongoShake同步速度，那么最终也会报错这个。这个需要查看一下同步速度慢的原因，正常情况下不会出现，但也有几种情况会导致这个错误发生：<br>
+1. 启用了命名空间转换`transform.namespace`，这个启用后效率会很低，所以谨慎建议开启。以后版本我们会考虑进行优化。
+2. 源端写入qps很大。
+3. 目的端写入存在瓶颈。
+4. MongoShake所在的机器负载很高，cpu/memory/带宽等存在瓶颈。
+
+这些都需要用户去排查具体原因。
+
+#### Q:
+**A**: 
+
+#### Q:
+**A**: 
+
+#### Q:
+**A**: 
+
+#### Q:
+**A**: 
+
+#### Q:
+**A**: 
+
+#### Q:
+**A**: 
