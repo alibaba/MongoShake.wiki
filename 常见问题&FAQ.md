@@ -72,7 +72,12 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 **A**: 不支持，只有2边都是云上版本才支持，而且必须源端和目的端都是云上版本。
 
 #### Q: 多个mongodb同步到一个mongodb，如果存在冲突，能否覆盖重复Key或者忽略重复的key？
-**A**: 可以。v2.4版本支持full_sync.collection_exist_no_drop，可以进行启用。
+**A**: 可以，不过需要启动多个mongoshake，如果是一台机器上请注意不要在同一个目录下启动，且设置不同的port以保证端口不冲突：
+* full_sync.http_port
+* incr_sync.http_port
+* system_profile_port
+
+v2.4版本支持full_sync.collection_exist_no_drop，可以设置false保证全量同步前相同的collection不会被删除（默认情况下，如果目的端如果存在跟源端一样名字的表，将会先进行删除再开启同步）。
 
 #### Q: 开源版本是否支持双向同步？
 **A**: 不支持，只有阿里云云上MongoDB的副本集，以及关闭balancer的集群版才支持双向同步。
