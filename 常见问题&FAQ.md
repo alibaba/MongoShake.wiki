@@ -81,7 +81,7 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 * incr_sync.http_port
 * system_profile_port
 
-v2.4版本支持full_sync.collection_exist_no_drop，可以设置false保证全量同步前相同的collection不会被删除（默认情况下，如果目的端如果存在跟源端一样名字的表，将会先进行删除再开启同步）。
+v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量同步前相同的collection不会被删除（默认情况下，如果目的端如果存在跟源端一样名字的表，将会先进行删除再开启同步）。
 
 #### Q: 开源版本是否支持双向同步？
 **A**: 不支持，只有阿里云云上MongoDB的副本集，以及关闭balancer的集群版才支持双向同步。
@@ -115,7 +115,7 @@ v2.4版本支持full_sync.collection_exist_no_drop，可以设置false保证全�
 如果是全量期间报错，可以启用`full_sync.executor.insert_on_dup_update`和`full_sync.executor.filter.orphan_document`，通常是源端孤儿文档导致。
 
 #### Q: 报错"ns {xx yy} to be synced already exists in dest mongodb"
-**A**: 这个错误发生在全量同步阶段，表示表已经在目的库存在了，这个时候用户要么自己删除表，要么启用`replayer.collection_drop`参数（v2.4以后改名为`full_sync.collection_exist_no_drop = false`）进行删除。
+**A**: 这个错误发生在全量同步阶段，表示表已经在目的库存在了，这个时候用户要么自己删除表，要么启用`replayer.collection_drop`参数（v2.4以后改名为`full_sync.collection_exist_drop = true`）进行删除。
 
 #### Q: 报错"An upsert on a sharded collection must contain the shard key"
 **A**: 请参考[duplicate key](#duplicate_key)
