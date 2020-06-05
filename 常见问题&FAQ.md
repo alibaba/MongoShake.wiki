@@ -35,7 +35,7 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 用户可能还会问，那么mongoshake的checkpoint是怎么存储的，什么时候会存储？答案是，checkpoint是定期存储的，如果有数据同步，那么checkpoint的更新会很频繁（秒级别）；如果没有数据同步，比如这个时候用户源端就是没有写入，那么默认是分钟级别更新一次心跳checkpoint。假设mongoshake数据位点记录是10:00:00，但是数据已经同步到10:00:10，这个时候mongoshake挂掉了，下次会从10:00:00重新开始同步，由于DML本身具有幂等性，数据的重复回放是OK的。那么用户可能会问，DDL怎么办？参考下面问题。<br>
 
 #### Q: checkpoint存在什么地方？对源库需要什么权限？是否可以不存在源库，我的源库是线上库，不能随便写？
-**A**: checkpoint默认存在源库，对于副本集直接存在源端副本集里面；对于集群版，则默认存在源端的config-server里面。所以副本集来说需要mongoshake的库（默认情况下，用户可以修改库名）的写权限，和local库的读权限；对于集群版，需要config-server的local库的写权限和mongod的local库的读权限。<br>
+**A**: checkpoint默认存在源库，对于副本集直接存在源端副本集里面；对于集群版，则默认存在源端的config-server的admin库里面。所以副本集来说需要mongoshake的库（默认情况下，用户可以修改库名）的写权限，和local库的读权限；对于集群版，需要config-server的admin库的写权限和mongod的local库的读权限。<br>
 如果用户不希望写到源库里面，可以配置`checkpoint.storage.url`参数为第三方的MongoDB，checkpoint将会写入到这个配置的MongoDB里面，同样这个MongoDB需要有mongoshake库（默认）的写权限。
 
 #### Q: 如何同步DDL？DDL能保证幂等性吗？
