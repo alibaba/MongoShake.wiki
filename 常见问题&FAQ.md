@@ -151,11 +151,13 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 
 这些都需要用户去排查具体原因。
 
-#### Q:
-**A**: 
+#### Q: 源端配置change stream拉取，但是报错"Resume of change stream was not possible, as the resume point may no longer be in the oplog"
+**A**: 通常是拉取的位点在oplog里面已经不存在了，用户需要排查：<br>
+1. 如果第一次启动，查看`checkpoint.start_position`设置是否正确，需要大于所有mongodb上最老的oplog的timestamp(ts字段)。
+2. 如果已经有checkpoint了，可能之前的checkpoint已经失效了，需要删除旧的checkpoint表并重启。
 
-#### Q:
-**A**: 
+#### Q:报错：run replication failed: incr sync beginTs[2] is less than current the biggest old timestamp[1589271068], this error usually means illegal start timestamp(checkpoint.start_position) or capped collection error happen
+**A**: 参考"Resume of change stream was not possible, as the resume point may no longer be in the oplog"报错处理。
 
 #### Q:
 **A**: 
