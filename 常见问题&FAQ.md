@@ -36,7 +36,8 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 
 #### Q: checkpoint存在什么地方？对源库需要什么权限？是否可以不存在源库，我的源库是线上库，不能随便写？
 **A**: checkpoint默认存在源库，对于副本集直接存在源端副本集里面；对于集群版，则默认存在源端的config-server的admin库里面。所以副本集来说需要mongoshake的库（默认情况下，用户可以修改库名）的写权限，和local库的读权限；对于集群版，需要config-server的admin库的写权限和mongod的local库的读权限。<br>
-如果用户不希望写到源库里面，可以配置`checkpoint.storage.url`参数为第三方的MongoDB，checkpoint将会写入到这个配置的MongoDB里面，同样这个MongoDB需要有mongoshake库（默认）的写权限。
+如果用户不希望写到源库里面，可以配置`checkpoint.storage.url`参数为第三方的MongoDB，checkpoint将会写入到这个配置的MongoDB里面，同样这个MongoDB需要有mongoshake库（默认）的写权限。<br>
+**如果源端是阿里云的集群版，那么cs的写权限没有开放，所以用户同样可以配置`checkpoint.storage.url`为源端mongos的地址，以便于checkpoint的写入**。
 
 #### Q: 如何同步DDL？DDL能保证幂等性吗？
 **A**: 设置`replayer.dml_only = false`（v2.4.0之后是`filter.ddl_enable = true`）可以同步DDL。DDL不能保证幂等性。在mongoshake里面，如果发现是DDL语句，会卡一个全局的barrier，让当前DDL语句同步，然后再卡一个全局barrier，等当前DDL语句同步完成，再接着并发同步接下来的oplog，barrier的卡锁伴随着checkpoint的强制刷新。但是由于DDL同步和checkpoint的刷新并不是一个院子操作，如果用户恰好在同步DDL完成和checkpoint刷新之间，进程挂掉了，那么没有办法，重启以后肯定会持续报错，用户需要手动运维解决，比如跳过这个DDL，或者目的端近些一个反向操作（原来DDL是建库，需要进行删除库；原来是建索引，需要进行删索引操作）。但是，这个概率很低。
