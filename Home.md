@@ -19,6 +19,7 @@ Please visit detailed architecture documents including [english version](https:/
 
 ## New version introduction:
 *  [v2.4版本对接change stream架构设计](https://github.com/alibaba/MongoShake/wiki/v2.4%E7%89%88%E6%9C%AC%E5%AF%B9%E6%8E%A5change-stream%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)
+*  [v2.4.6增加延迟同步功能](https://github.com/alibaba/MongoShake/wiki/v2.4.6%E7%89%88%E6%9C%AC%E5%A2%9E%E5%8A%A0%E5%BB%B6%E8%BF%9F%E5%90%8C%E6%AD%A5%E5%8A%9F%E8%83%BD)
 
 ## Details
 *  [全量迁移功能](https://github.com/alibaba/MongoShake/wiki/%E5%85%A8%E9%87%8F%E8%BF%81%E7%A7%BB%E5%8A%9F%E8%83%BD)
