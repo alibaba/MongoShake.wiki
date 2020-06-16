@@ -413,6 +413,7 @@ vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/sentinel | python -m js
     "TPS": 0 // 当前同步的tps/qps多少
 }
 ```
+v2.4.6版本新增TargetDelay用于延迟同步，接口请参考：[v2.4.6版本增加延迟同步功能](https://github.com/alibaba/MongoShake/wiki/v2.4.6%E7%89%88%E6%9C%AC%E5%A2%9E%E5%8A%A0%E5%BB%B6%E8%BF%9F%E5%90%8C%E6%AD%A5%E5%8A%9F%E8%83%BD)
 sentinel/options用于设置上面参数，直接curl post就行，例如，暂停链路：
 ```
 vinllen@~/code/MongoShake$ curl -X POST --data '{"Pause": true}' http://127.0.0.1:9100/sentinel/options
