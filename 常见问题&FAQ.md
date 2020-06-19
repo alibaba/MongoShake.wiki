@@ -119,7 +119,7 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 
 #### Q: <span id="duplicate_key">报错"duplicate key"</span>
 **A**: 如果是增量期间报错，可以启用`replayer.executor.upsert`和`replayer.executor.insert_on_dup_update`。但通常，用户最好先检查一下这个原因，mongoshake同步不会产生这个问题。另外，对于sharding的情况，不建议开启这个参数，将可能会引发[错误](https://github.com/alibaba/MongoShake/issues/196)。<br>
-如果是全量期间报错，可以启用`full_sync.executor.insert_on_dup_update`和`full_sync.executor.filter.orphan_document`，通常是源端孤儿文档导致。
+如果是全量期间报错，可以启用`full_sync.executor.insert_on_dup_update`和`full_sync.executor.filter.orphan_document`，通常是源端孤儿文档导致（2.4.6版本开始，sharding源端从Mongos拉取，全量期间不会有这个问题），或者目的端对应的key已经存在了（目的端本来不为空，或者全量中间发生过中断）。
 
 #### Q: 报错"ns {xx yy} to be synced already exists in dest mongodb"
 **A**: 这个错误发生在全量同步阶段，表示表已经在目的库存在了，这个时候用户要么自己删除表，要么启用`replayer.collection_drop`参数（v2.4以后改名为`full_sync.collection_exist_drop = true`）进行删除。
