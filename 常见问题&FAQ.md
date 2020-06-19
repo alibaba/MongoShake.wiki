@@ -169,8 +169,8 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 #### Q: 报错：move chunk oplog found
 **A**: 源端启用了balancer，发生move chunk导致同步退出了，对于源端是sharding的情况，如果用oplog格式拉取，需要关闭balancer。在2.4开启，支持change stream模式，可以在开启balancer的情况下进行同步，不过效率会低一些。关于change stream的具体实现请参考[v2.4版本对接change stream架构设计](https://github.com/alibaba/MongoShake/wiki/v2.4%E7%89%88%E6%9C%AC%E5%AF%B9%E6%8E%A5change-stream%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)，如何配置请参考[从MongoDB集群版同步到MongoDB集群版](https://github.com/alibaba/MongoShake/wiki/%E5%B8%B8%E8%A7%81%E5%9C%BA%E6%99%AF%E9%85%8D%E7%BD%AE#3-%E4%BB%8Emongodb%E9%9B%86%E7%BE%A4%E7%89%88%E5%90%8C%E6%AD%A5%E5%88%B0mongodb%E9%9B%86%E7%BE%A4%E7%89%88)
 
-#### Q:
-**A**: 
+#### Q: 报错: ddl oplog found when oplog timestamp[xxx] less than fullSyncFinishPosition[xxx]
+**A**: 全量同步期间产生的增量oplog不允许DDL同步，举个例子，1:00开启MongoShake进行同步，2:00完成全量同步进入增量，那么1:00-2:00中间产生的oplog不允许有DDL。
 
 #### Q:
 **A**: 
