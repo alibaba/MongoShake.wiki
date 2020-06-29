@@ -172,8 +172,8 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 #### Q: 报错: ddl oplog found when oplog timestamp[xxx] less than fullSyncFinishPosition[xxx]
 **A**: 全量同步期间产生的增量oplog不允许DDL同步，举个例子，1:00开启MongoShake进行同步，2:00完成全量同步进入增量，那么1:00-2:00中间产生的oplog不允许有DDL。
 
-#### Q:
-**A**: 
+#### Q: 报错：not authorized on admin to execute command { update: "ckpt_default", writeConcern: { getLastError: 1, w: "majority" }, ordered: true, $db: "admin" }
+**A**: 如果源端是阿里云的集群版，那么cs的写权限没有开放，用户可以配置`checkpoint.storage.url`为源端mongos的地址，以便于checkpoint的写入。从2.4.6开始，checkpoint默认将会写入源端mongos，而不是checkpoint。
 
 #### Q:
 **A**: 
