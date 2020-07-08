@@ -184,5 +184,5 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 #### Q: 报错：not authorized on admin to execute command { update: "ckpt_default", writeConcern: { getLastError: 1, w: "majority" }, ordered: true, $db: "admin" }
 **A**: 如果源端是阿里云的集群版，那么cs的写权限没有开放，用户可以配置`checkpoint.storage.url`为源端mongos的地址，以便于checkpoint的写入。从2.4.6开始，checkpoint默认将会写入源端mongos，而不是checkpoint。
 
-#### Q:
-**A**: 
+#### Q: KafkaWriter send [xxx] with type[json] error[kafka server: Message was too large, server rejected it to avoid allocation error.]
+**A**: 这个说明写入kafka的数据过大了，默认kafka和MongoShake的producer的max message size都是1MB，而MongoDB自身的oplog最大可以达到16MB。解决方案：升级MongoShake到2.4.6以后的版本，默认会将producer max message size调大到18MB以满足需求；同时，用户还需要自己调整kafka的该配置项大于16M以满足需求。
