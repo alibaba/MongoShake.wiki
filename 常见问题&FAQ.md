@@ -169,6 +169,7 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 4. MongoShake所在的机器负载很高，cpu/memory/带宽等存在瓶颈。
 
 这些都需要用户去排查具体原因。
+不过假如用户没有指定开始同步的oplog位点，也就是说oplog从最老的开始拉取，这也可能会在刚启动的时候报错capped error（#390），其原因是：mongodb oplog回收的最小单元是stone，一个stone会包括多个oplog，尽管拉取的比写入快，但是最开始的stone比较特殊。举个例子，比如最开始stone的oplog是10:00-11:00，拉取从10:00-10:10都是OK的，15:00的时候写入了一条新的数据，导致整个oplog大小超了，就会删除最老的stone（对比stone最后一条record的ts跟需要Purge的ts来判断整个stone要不要删除），这样就会导致10:00-11:00全被删除了，从而拉取就失败了。
 
 #### Q: 源端配置change stream拉取，但是报错"Resume of change stream was not possible, as the resume point may no longer be in the oplog"
 **A**: 通常是拉取的位点在oplog里面已经不存在了，用户需要排查：<br>
@@ -189,3 +190,8 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 
 #### Q: KafkaWriter send [xxx] with type[json] error[kafka server: Message was too large, server rejected it to avoid allocation error.]
 **A**: 这个说明写入kafka的数据过大了，默认kafka和MongoShake的producer的max message size都是1MB，而MongoDB自身的oplog最大可以达到16MB。解决方案：升级MongoShake到2.4.6以后的版本，默认会将producer max message size调大到18MB以满足需求；同时，用户还需要自己调整kafka的该配置项大于16M以满足需求。
+
+#### Q: 编译报错：“use of vendored package not allowed”
+**A**: 当前版本v2.4.7及之前，MongoShake包管理工具用的是govendor，而不是go.mod，所以会有内部包引用的报错，解决方式是go版本切到1.10并重新编译可以解决（1.12以后添加了该约束）。
+
+#### Q: 
