@@ -65,7 +65,7 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 **A**: 目前script下面有个comparison.py的全量校验脚本校验数据的一致性。那么如何进行增量的校验呢？目前还没有，敬请期待。
 
 #### Q: sharding模式同步有啥需要注意的吗？
-**A**: 如果源端是sharding，那么目前需要关闭balancer，v2.4版本开始，我们支持了不关闭balancer：通过change stream对接。但本身change stream的同步效率相比于oplog来说会低不少，另外DDL操作目前也只有有限的几种支持。
+**A**: 如果源端是sharding，那么目前需要关闭balancer，v2.4版本开始，我们支持了不关闭balancer：通过change stream对接。但本身change stream的同步效率相比于oplog来说会低不少，另外DDL操作目前也只有有限的几种支持，且MongoDB版本必须大于4.0。那么问题来了，为什么非change stream场景一定要关闭balancer？请看[issue65](https://github.com/alibaba/MongoShake/issues/65)
 
 #### Q: 我把数据写入到kafka，怎么从kafka中拉取数据，发现直接拉取出现乱码
 **A**: 请参考[如何使用kafka tcp rpc file等异步通道进行数据的发送和消费](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8kafka-tcp-rpc-file%E7%AD%89%E5%BC%82%E6%AD%A5%E9%80%9A%E9%81%93%E8%BF%9B%E8%A1%8C%E6%95%B0%E6%8D%AE%E7%9A%84%E5%8F%91%E9%80%81%E5%92%8C%E6%B6%88%E8%B4%B9)
