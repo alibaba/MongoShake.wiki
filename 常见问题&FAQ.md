@@ -201,4 +201,5 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 #### Q: 编译报错：“use of vendored package not allowed”
 **A**: 当前版本v2.4.7及之前，MongoShake包管理工具用的是govendor，而不是go.mod，所以会有内部包引用的报错，解决方式是go版本切到1.10并重新编译可以解决（1.12以后添加了该约束）。
 
-#### Q: 
+#### Q: 报错：Connect checkpointStorageUrl[] error[]. Please add primary node into 'mongo_urls' if 'context.storage.url' is empty
+**A**：源端是单节点的情况，必须配置`mongo_connect_mode=standalone`，否则没办法识别其他角色：primary、secondary
