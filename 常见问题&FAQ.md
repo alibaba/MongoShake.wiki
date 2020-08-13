@@ -203,3 +203,6 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 
 #### Q: 报错：Connect checkpointStorageUrl[] error[]. Please add primary node into 'mongo_urls' if 'context.storage.url' is empty
 **A**：源端是单节点的情况，必须配置`mongo_connect_mode=standalone`，否则没办法识别其他角色：primary、secondary
+
+#### Q: 报错：'idIndex' is not allowed with 'autoIndexId'
+**A**: autoIndexId字段跟idIndex无法共存，如果源端创建collection时候携带了{autoIndexId: true}，则生成的oplog同时会携带autoIndexId和idIndex。v2.4.10开始，对这个问题进行了修复。具体请参考[#400](https://github.com/alibaba/MongoShake/issues/400)。
