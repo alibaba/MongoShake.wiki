@@ -209,3 +209,6 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 
 #### Q: 报错：'idIndex' is not allowed with 'autoIndexId'
 **A**: autoIndexId字段跟idIndex无法共存，如果源端创建collection时候携带了{autoIndexId: true}，则生成的oplog同时会携带autoIndexId和idIndex。v2.4.10开始，对这个问题进行了修复。具体请参考[#400](https://github.com/alibaba/MongoShake/issues/400)。
+
+#### Q: 报错：EOF如何处理？
+**A**: 如果是写入目的端报错，则一般是目的端MongoDB的问题，或者网络层面的问题，通常是前者，请检查对应时间点MongoDB的日志，包括主从节点的，查看是否有报错；如果是源端报错，则请检查源端MongoDB的日志。
