@@ -118,6 +118,9 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 #### Q: MongoShake是否支持master/slave架构形态和单节点架构形态？
 **A**：不支持增量同步，但支持全量同步。[master-slave架构](https://www.docs4dev.com/docs/en/mongodb/v3.6/reference/core-master-slave.html)区别于replica架构形态，其oplog的位置有所不同，位于oplog.$main，考虑到这个架构形态的集群版版在3.2的以后被废弃了，主从版吧也在3.6废弃了，所以不再进行支持。单节点本身不具有oplog，所以也不支持增量同步。
 
+#### Q: 源端是分片集群，MongoShake全量同步完以后索引不一致问题是为什么？
+**A**：在2.4.6以前，全量同步和索引同步都是从mongod上拉取的，这会导致某些情况下，比如源端MongoDB分片集群，不同分片的索引不一致，同步到目的端以后出现部分索引丢失的情况。2.4.6以后改为从MongoS拉取可以规避这个问题。
+
 ---
 ## 2. 报错问题处理
 
