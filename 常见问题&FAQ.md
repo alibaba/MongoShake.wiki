@@ -77,7 +77,7 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 **A**: 可以，需要启动多个mongoshake。对于不同的mongoshake，可以修改写入不同地方的checkpoint即可（比如表名修改一下），或者直接修改不同的collector.id。此外，需要注意的是，同一个目录下启动多个mongoshake，如果collector.id相同，是无法启动成功的。参考：https://github.com/alibaba/MongoShake/wiki/FAQ#q-how-to-sync-data-from-one-mongodb-to-several-target-mongodb
 
 #### Q: 开源MongoDB版本是否支持双向同步？
-**A**: 不支持，只有2边都是云上版本才支持，而且必须源端和目的端都是云上版本。
+**A**: 不支持，只有2边都是云上版本才支持，而且必须源端和目的端都是云上版本。阿里云云上版本目前只有3.4-4.0支持双向同步，4.2及以上版本后面会进行开发支持。
 
 #### Q: 多个mongodb同步到一个mongodb，如果存在冲突，能否覆盖重复Key或者忽略重复的key？
 **A**: 可以，不过需要启动多个mongoshake，如果是一台机器上请注意不要在同一个目录下启动，且设置不同的port以保证端口不冲突：
