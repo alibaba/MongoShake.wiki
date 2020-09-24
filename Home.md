@@ -17,7 +17,8 @@ Please visit detailed architecture documents including [english version](https:/
 *  [配置参数详细说明](https://github.com/alibaba/MongoShake/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)
 *  [内部监控](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)
 
-## New version introduction:
+## Version introduction:
+*  [v2.2版本（废弃）](https://github.com/alibaba/MongoShake/wiki/v2.2%E7%89%88%E6%9C%AC%E6%94%AF%E6%8C%81oplog%E6%A8%A1%E5%BC%8F%E4%B8%8D%E5%85%B3%E9%97%ADbalancer%EF%BC%88%E5%BA%9F%E5%BC%83%EF%BC%89)
 *  [v2.4版本对接change stream架构设计](https://github.com/alibaba/MongoShake/wiki/v2.4%E7%89%88%E6%9C%AC%E5%AF%B9%E6%8E%A5change-stream%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)
 *  [v2.4.6增加延迟同步功能](https://github.com/alibaba/MongoShake/wiki/v2.4.6%E7%89%88%E6%9C%AC%E5%A2%9E%E5%8A%A0%E5%BB%B6%E8%BF%9F%E5%90%8C%E6%AD%A5%E5%8A%9F%E8%83%BD)
 *  [v2.4.7增加退出位点以及全量并发拉取](https://github.com/alibaba/MongoShake/wiki/2.4.7%E5%A2%9E%E5%8A%A0%E9%80%80%E5%87%BA%E4%BD%8D%E7%82%B9%E4%BB%A5%E5%8F%8A%E5%85%A8%E9%87%8F%E5%B9%B6%E5%8F%91%E6%8B%89%E5%8F%96)
