@@ -124,6 +124,9 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 #### Q: sync_mode=all，如何判断全量阶段结束，进入了增量？
 **A**: 日志打印：`------------------------full sync done!------------------------`。
 
+#### Q: 分片集群，我先用的oplog方式，全量+增量了一段时间，然后开了balancer，mongoshake挂了，再改成change stream模式为什么不能拉取？
+**A**: oplog模式下，checkpoint是一个mongod一个，而change_stream模式下，全局就只有一个checkpoint。checkpoint是用于断点续传的，启动后会去拉取这个位点，如果启动发现这个位点不存在，那么就有问题了，而oplog模式的checkpoint跟change_stream模式的checkpoint是不兼容的，所以不能这么使用。正确的使用姿势：all模式启动，change_stream对接即可，无论是全量还是增量，都不需要关闭balancer。
+
 ---
 ## 2. 报错问题处理
 
