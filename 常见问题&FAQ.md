@@ -127,6 +127,9 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 #### Q: 分片集群，我先用的oplog方式，全量+增量了一段时间，然后开了balancer，mongoshake挂了，再改成change stream模式为什么不能拉取？
 **A**: oplog模式下，checkpoint是一个mongod一个，而change_stream模式下，全局就只有一个checkpoint。checkpoint是用于断点续传的，启动后会去拉取这个位点，如果启动发现这个位点不存在，那么就有问题了，而oplog模式的checkpoint跟change_stream模式的checkpoint是不兼容的，所以不能这么使用。正确的使用姿势：all模式启动，change_stream对接即可，无论是全量还是增量，都不需要关闭balancer。
 
+#### Q: 全量报错以后如何恢复？
+**A**: 用户需要**先看下报错的信息，先解决问题**，然后**清除目的端库**（默认`full_sync.collection_exist_drop = true`，表示会自动清理）以及**源端checkpoint表**（默认是mongoshake库，可以手动drop），然后再进行重启mongoshake。
+
 ---
 ## 2. 报错问题处理
 
