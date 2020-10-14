@@ -130,6 +130,11 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 #### Q: 全量报错以后如何恢复？
 **A**: 用户需要**先看下报错的信息，先解决问题**，然后**清除目的端库**（默认`full_sync.collection_exist_drop = true`，表示会自动清理）以及**源端checkpoint表**（默认是mongoshake库，可以手动drop），然后再进行重启mongoshake。
 
+
+#### Q: 我发现推送kafka有些oplog丢失/多余了，这是为什么？
+**A**: 目前只有一种情况会丢失oplog，就是字段中存在NaN, Inf, -Inf这几种情况，导致json序列化失败，具体可以参考https://github.com/alibaba/MongoShake/issues/430。
+如果发现oplog多余重复了，通常是写入报错，然后导致MongoShake重试写入部分重复的数据；或者MongoShake挂掉，位点没有及时推进，导致部分oplog重复推送到kafka了。
+
 ---
 ## 2. 报错问题处理
 
