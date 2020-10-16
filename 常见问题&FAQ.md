@@ -232,3 +232,11 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 
 #### Q: 报错：EOF如何处理？
 **A**: 如果是写入目的端报错，则一般是目的端MongoDB的问题，或者网络层面的问题，通常是前者，请检查对应时间点MongoDB的日志，包括主从节点的，查看是否有报错；如果是源端报错，则请检查源端MongoDB的日志。
+
+#### Q: 报错：Failed to target upsert by query :: could not extract exact shard key
+**A**：目前目标端如果是sharding，写入mongos的upsert必须带有shard key，这个是mongodb本身的约束。所以部分场景下，用户如果开启了upsert是会有报错的，建议用户关闭mongoshake的upsert选项（`incr_sync.executor.upsert`），但这个关闭可能会导致update/insert的报错，特别是以下几种情况：<br>
+1. 在用户本身目的端就有数据
+2. 全量同步完毕进入完全增量之前
+3. mongoshake发生连接中断，重连部分数据重新写入
+
+后面场景，我们会看看如何根据change stream更好的完善这个功能（目前change stream是有吐出这个shard key的），在同步的时候携带shard key，这样就可以避免upsert报错了。目前的处理方式是先关闭upsert，然后报错的时候可以手动在目标端插入对应源端相同_id的文档（从源端捞出来整个文档写入目的端），然后这个错误就可以继续了。这个处理比较繁琐。
