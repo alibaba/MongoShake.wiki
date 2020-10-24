@@ -239,8 +239,8 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 2. 全量同步完毕进入完全增量之前
 3. mongoshake发生连接中断，重连部分数据重新写入
 
-后面场景，我们会看看如何根据change stream更好的完善这个功能（目前change stream是有吐出这个shard key的），在同步的时候携带shard key，这样就可以避免upsert报错了。目前的处理方式是先关闭upsert，然后报错的时候可以手动在目标端插入对应源端相同_id的文档（从源端捞出来整个文档写入目的端），然后这个错误就可以继续了。这个处理比较繁琐。
-更新：2.4.16版本开始已经解决这个问题。
+后面场景，我们会看看如何根据change stream更好的完善这个功能（目前change stream是有吐出这个shard key的），在同步的时候携带shard key，这样就可以避免upsert报错了。目前的处理方式是先关闭upsert，然后报错的时候可以手动在目标端插入对应源端相同_id的文档（从源端捞出来整个文档写入目的端），然后这个错误就可以继续了。这个处理比较繁琐。<br>
+更新：**2.4.16版本开始已经解决这个问题。**
 
 #### Q: 报错：Must run update to shard key field in a multi-statement transaction or with retryWrites: true.
 **A**: 参见[#380](https://github.com/alibaba/MongoShake/issues/380)，未来会通过替换mgo的驱动解决掉
