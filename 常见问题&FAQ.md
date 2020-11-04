@@ -135,6 +135,9 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 **A**: 目前只有一种情况会丢失oplog，就是字段中存在NaN, Inf, -Inf这几种情况，导致json序列化失败，具体可以参考https://github.com/alibaba/MongoShake/issues/430。
 如果发现oplog多余重复了，通常是写入报错，然后导致MongoShake重试写入部分重复的数据；或者MongoShake挂掉，位点没有及时推进，导致部分oplog重复推送到kafka了。
 
+#### Q: 如果不指定初始时间戳，change_stream和oplog模式拉取有什么区别？
+**A**: 不指定时间戳，也就是默认的`1970-01-01T00:00:00Z`，__则change_stream将会拉取最新的数据，而oplog模式将会拉取最老的oplog__。这个是有区别的。
+
 ---
 ## 2. 报错问题处理
 
