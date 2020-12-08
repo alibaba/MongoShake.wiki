@@ -13,8 +13,8 @@ Please visit detailed architecture documents including [english version](https:/
 *  tutorial：<br>
 &emsp;&emsp;[english tutorial](https://github.com/alibaba/MongoShake/wiki/tutorial-about-how-to-set-up)<br>
 &emsp;&emsp;[第一次使用，如何进行配置？](https://github.com/alibaba/MongoShake/wiki/%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%BF%E7%94%A8%EF%BC%8C%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E9%85%8D%E7%BD%AE%EF%BC%9F)<br>
-&emsp;&emsp;[常见场景配置](https://github.com/alibaba/MongoShake/wiki/%E5%B8%B8%E8%A7%81%E5%9C%BA%E6%99%AF%E9%85%8D%E7%BD%AE)
-&emsp;&emsp;[如何自己编译代码](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E6%9E%9C%E6%88%91%E6%83%B3%E8%87%AA%E5%B7%B1%E7%BC%96%E8%AF%91%E4%BB%A3%E7%A0%81%EF%BC%8C%E6%88%91%E8%AF%A5%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C)
+&emsp;&emsp;[常见场景配置](https://github.com/alibaba/MongoShake/wiki/%E5%B8%B8%E8%A7%81%E5%9C%BA%E6%99%AF%E9%85%8D%E7%BD%AE)<br>
+&emsp;&emsp;[如何自己编译代码](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E6%9E%9C%E6%88%91%E6%83%B3%E8%87%AA%E5%B7%B1%E7%BC%96%E8%AF%91%E4%BB%A3%E7%A0%81%EF%BC%8C%E6%88%91%E8%AF%A5%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C)<br>
 *  [配置参数详细说明](https://github.com/alibaba/MongoShake/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)
 *  [内部监控](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)
 
