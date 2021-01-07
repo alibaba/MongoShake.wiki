@@ -234,7 +234,7 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 **A**: autoIndexId字段跟idIndex无法共存，如果源端创建collection时候携带了{autoIndexId: true}，则生成的oplog同时会携带autoIndexId和idIndex。v2.4.10开始，对这个问题进行了修复。具体请参考[#400](https://github.com/alibaba/MongoShake/issues/400)。
 
 #### Q: 报错：EOF如何处理？
-**A**: 如果是写入目的端报错，则一般是目的端MongoDB的问题，或者网络层面的问题，通常是前者，请检查对应时间点MongoDB的日志，包括主从节点的，查看是否有报错；如果是源端报错，则请检查源端MongoDB的日志。
+**A**: 如果是写入目的端报错，则一般是目的端MongoDB的问题，或者网络层面的问题，通常是前者，请检查对应时间点MongoDB的日志，包括主从节点的，查看是否有报错；如果是源端报错，则请检查源端MongoDB的日志。通常情况下，高版本向低版本同步由于字段的兼容性导致同步失败从而引发EOF。
 
 #### Q: 报错：Failed to target upsert by query :: could not extract exact shard key
 **A**：目前目标端如果是sharding，写入mongos的upsert必须带有shard key，这个是mongodb本身的约束。所以部分场景下，用户如果开启了upsert是会有报错的，建议用户关闭mongoshake的upsert选项（`incr_sync.executor.upsert`），但这个关闭可能会导致update/insert的报错，特别是以下几种情况：<br>
