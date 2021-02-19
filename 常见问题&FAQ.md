@@ -249,4 +249,4 @@ mongodb到mongodb同步，会自动处理这个幂等关系，所以即使重放
 **A**: 参见[#380](https://github.com/alibaba/MongoShake/issues/380)，未来会通过替换mgo的驱动解决掉
 
 #### Q: 报错：panic: send on closed channel
-**A**: 这个报错本身没有参考意义，一般是别的报错导致这个panic。可以日志往上看一下`[CRIT]`的报错日志进行定位。
+**A**: 这个报错本身没有参考意义，一般是别的报错导致这个panic。可以日志往上看一下`[CRIT]`和`[EROR]`的报错日志进行定位。
