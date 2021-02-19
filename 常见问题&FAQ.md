@@ -151,7 +151,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 358
 >>>
 ```
-所以这个时间戳对应的就是Timestamp(1606433885, 358)
+所以这个时间戳对应的就是Timestamp(1606433885, 358)。1606433885的时间就是`Friday, November 27, 2020 7:38:05 AM GMT+08:00`。
 
 ---
 ## 2. 报错问题处理
