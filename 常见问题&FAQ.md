@@ -8,6 +8,8 @@
 1. filter.pass.special.db = admin
 2. transform.namespace = admin.abc:target.abc # 把admin库下面的abc同步到target库的abc
 
+注意：只有非系统表会同步，比如用户把自己表数据写入到admin中，系统表比如`admin.system.xx`是不会进行同步的。
+
 #### Q: 从MongoDB同步到MongoDB发现全量阶段目的端MongoDB压力过大怎么办？
 **A**: 用户可以降低全量同步配置replayer的相关参数，以降低目的端压力。
 
