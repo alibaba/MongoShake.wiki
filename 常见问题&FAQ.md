@@ -17,6 +17,9 @@
 #### Q: 增量同步效率很低，怎么办?
 **A**: 用户首先要确认是否真的是同步效率低，是否本身源端写入数据量就很少。另外，启用命名空间转换(`transform.namespace`)将会**极大**的降低同步性能，谨慎建议开启。
 
+#### Q: 开启同步以后一直没有反馈，也没有日志打印，是怎么回事？
+**A**: 可以参考[目标端写入block](https://github.com/alibaba/MongoShake/issues/552)，通常是shake到mongodb的延迟过大导致，比如issue里面提到的用户延迟在200ms+，丢包率过高，可以尝试将shake部署在离目标端近一点的方式，解决走跨地域公网网络延迟过大丢包率过高的问题。
+
 #### Q: 如何查看监控？如果配置限速？如何查看运行指标？
 **A**: 请查看[如何监控和管理MongoShake的运行状态?](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)
 
