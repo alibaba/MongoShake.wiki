@@ -95,6 +95,9 @@ v2.4版本支持full_sync.collection_exist_drop，可以设置false保证全量�
 #### Q: 开源版本是否支持双向同步？
 **A**: 不支持，只有阿里云云上MongoDB的副本集，以及关闭balancer的集群版才支持双向同步。
 
+#### Q: 之前同步已经进入增量，产生checkpoint了，如果我想重新进行全量同步，该如何操作？只是简单的重启mongoshake依旧还是进入增量。
+**A**: 清掉checkpoint后再重启即可。
+
 #### Q: 我想通过filter只关注某个表的变更，这个filter操作是在源端find的时候过滤的，还是shake拉渠道以后过滤的？
 **A**: 是shake全量拉取以后再进行过滤的，所以即使只需要某个表的变更，也会拉取所有表的数据，再过滤。
 
