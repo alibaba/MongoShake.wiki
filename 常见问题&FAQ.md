@@ -69,6 +69,9 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 #### Q: 目前mongoshake有校验工具吗?
 **A**: 目前script下面有个comparison.py的全量校验脚本校验数据的一致性。那么如何进行增量的校验呢？目前还没有，敬请期待。
 
+#### Q: 全量同步完毕后通过`show dbs`发现源目的库的大小差别比较大，如何定位？
+**A**: `show dbs`看到的是物理大小，物理大小差异是正常的，这个受版本、碎片率、压缩算法等多个因素影响，用户通过count对比一下逻辑大小，如果没有差别则基本说明数据一致，如果有差别，也有可能还在追增量，确认下checkpoint是否已经同步到最新，如果没有同步到最新，可以再等待全部追上后再对比。如果已经追上但是逻辑大小仍有不小差别，则可能存在异常，通常这个基本没有发生过，可以提个issue反馈一下。
+
 #### Q: sharding模式同步有啥需要注意的吗？
 **A**: 如果源端是sharding，那么目前需要关闭balancer，v2.4版本开始，我们支持了不关闭balancer：通过change stream对接。但本身change stream的同步效率相比于oplog来说会低不少，另外DDL操作目前也只有有限的几种支持，且MongoDB版本必须大于4.0。那么问题来了，为什么非change stream场景一定要关闭balancer？请看[issue65](https://github.com/alibaba/MongoShake/issues/65)
 
