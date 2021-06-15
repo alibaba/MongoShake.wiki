@@ -48,7 +48,7 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 **A**: 删掉目的端的库的数据，并且删掉checkpoint，然后重启shake。
 
 #### Q: 如何同步DDL？DDL能保证幂等性吗？
-**A**: 设置`replayer.dml_only = false`（v2.4.0之后是`filter.ddl_enable = true`）可以同步DDL。DDL不能保证幂等性。在mongoshake里面，如果发现是DDL语句，会卡一个全局的barrier，让当前DDL语句同步，然后再卡一个全局barrier，等当前DDL语句同步完成，再接着并发同步接下来的oplog，barrier的卡锁伴随着checkpoint的强制刷新。但是由于DDL同步和checkpoint的刷新并不是一个院子操作，如果用户恰好在同步DDL完成和checkpoint刷新之间，进程挂掉了，那么没有办法，重启以后肯定会持续报错，用户需要手动运维解决，比如跳过这个DDL，或者目的端近些一个反向操作（原来DDL是建库，需要进行删除库；原来是建索引，需要进行删索引操作）。但是，这个概率很低。
+**A**: 设置`replayer.dml_only = false`（v2.4.0之后是`filter.ddl_enable = true`）可以同步DDL。DDL不能保证幂等性。在mongoshake里面，如果发现是DDL语句，会卡一个全局的barrier，让当前DDL语句同步，然后再卡一个全局barrier，等当前DDL语句同步完成，再接着并发同步接下来的oplog，barrier的卡锁伴随着checkpoint的强制刷新。但是由于DDL同步和checkpoint的刷新并不是一个原子操作，如果用户恰好在同步DDL完成和checkpoint刷新之间，进程挂掉了，那么没有办法，重启以后肯定会持续报错，用户需要手动运维解决，比如跳过这个DDL，或者目的端近些一个反向操作（原来DDL是建库，需要进行删除库；原来是建索引，需要进行删索引操作）。但是，这个概率很低。
 
 #### Q: mongoshake碰到同步出错的情况，会跳过这个错误，继续同步吗？
 **A**: 不会，会持续报错，用户需要关注日志的运行情况。
