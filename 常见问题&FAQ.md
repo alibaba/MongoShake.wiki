@@ -179,7 +179,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 **A**: 这表明拉取的oplog里面有applyOps信息，但目前applyOps对于目的是集群版的暂未支持。对于2.4.0-2.4.2的版本，如果源端没有applyOps的oplog，也可能会报这个错，后续我们会进行修复。
 
 #### Q: <span id="no_oplog_ns">报错"Oplog Tailer initialize failed: no oplog ns in mongo"</span>
-**A**: 通常，这个是权限不够；此外，还需要检查一下oplog是否存在，尤其单节点的情况（单节点没有Oplog所以没办法进行增量同步，只支持增量`sync_mode=full`）；另外，如果是sharding，给的地址需要是shard的地址而不是mongos，连接串格式需要按照如下进行配置：`mongodb://user1:passwd1@10.1.1.1:20011,10.1.1.2:20112;mongodb://user2:passwd2@10.1.2.1:20011,10.1.2.2:20112`。
+**A**: 通常，这个是权限不够（oplog表访问权限）；此外，还需要检查一下oplog是否存在，尤其单节点的情况（单节点没有Oplog所以没办法进行增量同步，只支持增量`sync_mode=full`）；另外，如果是sharding，给的地址需要是shard的地址而不是mongos，连接串格式需要按照如下进行配置：`mongodb://user1:passwd1@10.1.1.1:20011,10.1.1.2:20112;mongodb://user2:passwd2@10.1.2.1:20011,10.1.2.2:20112`。
 此外，如果是单节点，但是同步模式是document全量同步，那么v2.0.6以后的版本不会抛这个错误。
 
 #### Q: 报错"oplog syncer internal error: current starting point[6672853605600460800] is bigger than the newest"
