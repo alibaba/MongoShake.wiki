@@ -428,3 +428,25 @@ vinllen@~/code/MongoShake$ curl -s http://127.0.0.1:9100/sentinel | python -m js
     "TPS": 0 
 }
 ```
+
+### 3.0 mongoshake-stat
+说明 mongoshake-stat是一个Python脚本，执行之前请先安装Python 2.7版本，详情请参见[Python官网](https://www.python.org/downloads/)。
+```
+./mongoshake-stat --port=9100
+```
+
+监控输出示例:
+![image](https://user-images.githubusercontent.com/1270459/207000740-3d6f6945-f72c-4637-bb67-d662467f6281.png)
+
+
+参数 | 说明
+-- | --
+logs_get/sec | 每秒获取的oplog数量。
+logs_repl/sec | 每秒执行重放操作的oplog数量。
+logs_success/sec | 每秒成功执行重放操作的oplog数量。
+lsn.time | 最后发送oplog的时间。
+lsn_ack.time | 目标端确认写入的时间。
+lsn_ckpt.time | CheckPoint持久化的时间。
+now.time | 当前时间。
+replset | 源数据库的副本集名称。
+
