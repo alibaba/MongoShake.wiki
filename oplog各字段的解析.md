@@ -115,6 +115,28 @@ mgset-xxx:PRIMARY> db.test.find()
     }
 }
 ```
+### replaceOne
+普通update：`db.test.replaceOne({"kick" : 10}, {"kick":1, "ok":false})`
+```
+{
+    "ts": Timestamp(1670831918,1),
+    "t": NumberLong(2),
+    "h": NumberLong(0),
+    "v": 2,
+    "op": "u",
+    "ns": "zz.test",
+    "ui": UUID("5c45ab04-8eda-49ec-998a-434c3db167a6"),
+    "o2": {
+        "_id": ObjectId("6396de5c5ee474a67d3cb436")
+    },
+    "wall": ISODate("2022-12-12T07:58:38.317Z"),
+    "o": {
+        "_id": ObjectId("6396de5c5ee474a67d3cb436"),
+        "kick": 1,
+        "ok": false
+    }
+}
+```
 
 ### DDL
 删表：`mgset-xxx:PRIMARY> db.test.drop()`
