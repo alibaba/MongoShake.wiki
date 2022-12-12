@@ -83,7 +83,7 @@
     }
 }
 ```
-以$set和$unser更新操作：
+以$set和$unset更新操作：
 ```
 mgset-xxx:PRIMARY> db.test.find()
 { "_id" : ObjectId("5e5384f97dc0f30426f01b79"), "kick" : 10, "ok" : true }
