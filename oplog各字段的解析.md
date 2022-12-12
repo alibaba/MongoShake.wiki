@@ -116,7 +116,7 @@ mgset-xxx:PRIMARY> db.test.find()
 }
 ```
 ### replaceOne
-普通update：`db.test.replaceOne({"kick" : 10}, {"kick":1, "ok":false})`
+普通replace：`db.test.replaceOne({"kick" : 10}, {"kick":1, "ok":false})`
 ```
 {
     "ts": Timestamp(1670831918,1),
