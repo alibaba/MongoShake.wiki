@@ -4,6 +4,8 @@ We highly recommend reading [FAQ document](https://github.com/aliyun/mongo-shake
 Please visit detailed architecture documents including [english version](https://github.com/aliyun/mongo-shake/wiki/MongoShake-Detailed-Documentation) and [chinese version](https://yq.aliyun.com/articles/603329).<br>
 
 ## First usage:
+* [第一次使用，如何进行配置和运行？](https://github.com/alibaba/MongoShake/wiki/%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%BF%E7%94%A8%EF%BC%8C%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E9%85%8D%E7%BD%AE%EF%BC%9F)（[english tutorial](https://github.com/alibaba/MongoShake/wiki/tutorial-about-how-to-set-up)）<br>
+* [配置模板 - 常见场景配置参数](https://github.com/alibaba/MongoShake/wiki/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5%E2%80%94%E2%80%94%E5%B8%B8%E8%A7%81%E5%9C%BA%E6%99%AF%E9%85%8D%E7%BD%AE)<br><br>
 *  FAQ：<br>
 &emsp;&emsp;[english FAQ](https://github.com/aliyun/mongo-shake/wiki/FAQ)；<br>
 &emsp;&emsp;[常见问题&FAQ](https://github.com/alibaba/MongoShake/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98&FAQ) <= 如果有问题，强烈建议先看这个！！
@@ -11,12 +13,9 @@ Please visit detailed architecture documents including [english version](https:/
 &emsp;&emsp;[english document](https://github.com/aliyun/mongo-shake/wiki/MongoShake-Detailed-Documentation)；<br>
 &emsp;&emsp;[中文文档(原理介绍)](https://yq.aliyun.com/articles/603329)<br>
 *  tutorial：<br>
-&emsp;&emsp;[english tutorial](https://github.com/alibaba/MongoShake/wiki/tutorial-about-how-to-set-up)<br>
-&emsp;&emsp;[第一次使用，如何进行配置？](https://github.com/alibaba/MongoShake/wiki/%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%BF%E7%94%A8%EF%BC%8C%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E9%85%8D%E7%BD%AE%EF%BC%9F)<br>
-&emsp;&emsp;[最佳实践 - 常见场景配置参数](https://github.com/alibaba/MongoShake/wiki/%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5%E2%80%94%E2%80%94%E5%B8%B8%E8%A7%81%E5%9C%BA%E6%99%AF%E9%85%8D%E7%BD%AE)<br>
 &emsp;&emsp;[如何自己编译代码](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E6%9E%9C%E6%88%91%E6%83%B3%E8%87%AA%E5%B7%B1%E7%BC%96%E8%AF%91%E4%BB%A3%E7%A0%81%EF%BC%8C%E6%88%91%E8%AF%A5%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C)<br>
-*  [配置参数详细说明](https://github.com/alibaba/MongoShake/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)
-*  [内部监控 - 性能调优工具](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)
+&emsp;&emsp;[配置参数详细说明](https://github.com/alibaba/MongoShake/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)<br>
+&emsp;&emsp;[内部监控 - 性能调优方法](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)<br>
 
 ## Details
 *  [全量迁移功能](https://github.com/alibaba/MongoShake/wiki/%E5%85%A8%E9%87%8F%E8%BF%81%E7%A7%BB%E5%8A%9F%E8%83%BD)
