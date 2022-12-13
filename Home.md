@@ -9,7 +9,7 @@ Please visit detailed architecture documents including [english version](https:/
 &emsp;&emsp;[常见问题&FAQ](https://github.com/alibaba/MongoShake/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98&FAQ) <= 如果有问题，强烈建议先看这个！！
 *  introduction: <br>
 &emsp;&emsp;[english document](https://github.com/aliyun/mongo-shake/wiki/MongoShake-Detailed-Documentation)；<br>
-&emsp;&emsp;[中文文档](https://yq.aliyun.com/articles/603329)<br>
+&emsp;&emsp;[中文文档(原理介绍)](https://yq.aliyun.com/articles/603329)<br>
 *  tutorial：<br>
 &emsp;&emsp;[english tutorial](https://github.com/alibaba/MongoShake/wiki/tutorial-about-how-to-set-up)<br>
 &emsp;&emsp;[第一次使用，如何进行配置？](https://github.com/alibaba/MongoShake/wiki/%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%BF%E7%94%A8%EF%BC%8C%E5%A6%82%E4%BD%95%E8%BF%9B%E8%A1%8C%E9%85%8D%E7%BD%AE%EF%BC%9F)<br>
