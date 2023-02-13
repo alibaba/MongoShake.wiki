@@ -55,7 +55,7 @@ rszz-4.0-2:PRIMARY> db.ckpt_default.find()
 
 #### Q: 全量同步是否会同步索引？
 **A**: 2.1以下版本，目前会同步索引，先是全量同步，全量同步完毕后会建前台索引；2.4版本开始提供索引配置项full_sync.create_index：
-* none：表示不创建所以。
+* none：表示不创建索引。
 * background：全量同步前创建后台索引。
 * foreground: 全量同步完毕后创建前台索引。
 
