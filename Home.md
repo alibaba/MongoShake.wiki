@@ -18,6 +18,7 @@ Please visit detailed architecture documents including [english version](https:/
 &emsp;&emsp;[内部监控 - 性能调优方法](https://github.com/alibaba/MongoShake/wiki/%E5%A6%82%E4%BD%95%E7%9B%91%E6%8E%A7%E5%92%8C%E7%AE%A1%E7%90%86MongoShake%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%EF%BC%9F)<br>
 *  阿里云：<br>
 &emsp;&emsp;[使用MongoShake实现MongoDB副本集间的单向同步](https://github.com/alibaba/MongoShake/wiki/%E4%BD%BF%E7%94%A8MongoShake%E5%AE%9E%E7%8E%B0MongoDB%E5%89%AF%E6%9C%AC%E9%9B%86%E9%97%B4%E7%9A%84%E5%8D%95%E5%90%91%E5%90%8C%E6%AD%A5)
+&emsp;&emsp;[使用MongoShake实现MongoDB实例间的延迟同步](https://github.com/alibaba/MongoShake/wiki/%E4%BD%BF%E7%94%A8MongoShake%E5%AE%9E%E7%8E%B0MongoDB%E5%AE%9E%E4%BE%8B%E9%97%B4%E7%9A%84%E5%BB%B6%E8%BF%9F%E5%90%8C%E6%AD%A5)
 
 ## Details
 *  [全量迁移功能](https://github.com/alibaba/MongoShake/wiki/%E5%85%A8%E9%87%8F%E8%BF%81%E7%A7%BB%E5%8A%9F%E8%83%BD)
