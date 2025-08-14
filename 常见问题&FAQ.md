@@ -2,12 +2,16 @@
 
 ## 1. 常见问题
 
-#### Q: mongoshake是否会同步config, local, admin库？
-**A**: 不会同步。如果用户一定要把admin的库同步到别的，那么可以通过命名转换功能（配置transform.namespace）把admin库同步到别的数据库，同时配置filter.pass.special.db参数：
+#### Q: mongoshake是否会同步`config, local, admin`库？
+**A**: **默认配置下不会同步**。如果用户一定要把admin的库同步到别的，那么可以通过命名转换功能（配置`transform.namespace`）把admin库同步到别的数据库，同时配置`filter.pass.special.db`参数：
+```
+filter.pass.special.db = admin
 
-1. filter.pass.special.db = admin
-2. transform.namespace = admin.abc:target.abc # 把admin库下面的abc同步到target库的abc
-
+# 1. 把admin库迁移到abc库
+transform.namespace = admin:abc
+# 2. 把admin库下的abc集合迁移到target库下abc集合（也支持到非同名集合比如def）
+transform.namespace = admin.abc:target.abc 
+```
 注意：只有非系统表会同步，比如用户把自己表数据写入到admin中，系统表比如`admin.system.xx`是不会进行同步的。
 
 #### Q: 从MongoDB同步到MongoDB发现全量阶段目的端MongoDB压力过大怎么办？
@@ -257,7 +261,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 **A**：源端是单节点的情况，必须配置`mongo_connect_mode=standalone`，否则没办法识别其他角色：primary、secondary
 
 #### Q: 报错：'idIndex' is not allowed with 'autoIndexId'
-**A**: autoIndexId字段跟idIndex无法共存，如果源端创建collection时候携带了{autoIndexId: true}，则生成的oplog同时会携带autoIndexId和idIndex。v2.4.10开始，对这个问题进行了修复。具体请参考[#400](https://github.com/alibaba/MongoShake/issues/400)。
+**A**: autoIndexId字段跟idIndex无法共存，如果源端创建collection时候携带了`{autoIndexId: true}`，则生成的oplog同时会携带`autoIndexId`和`idIndex`。v2.4.10开始，对这个问题进行了修复。具体请参考[#400](https://github.com/alibaba/MongoShake/issues/400)。
 
 #### Q: 报错：EOF如何处理？
 **A**: 如果是写入目的端报错，则一般是目的端MongoDB的问题，或者网络层面的问题，通常是前者，请检查对应时间点MongoDB的日志，包括主从节点的，查看是否有报错；如果是源端报错，则请检查源端MongoDB的日志。通常情况下，高版本向低版本同步由于字段的兼容性导致同步失败从而引发EOF。
@@ -270,9 +274,6 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 后面场景，我们会看看如何根据change stream更好的完善这个功能（目前change stream是有吐出这个shard key的），在同步的时候携带shard key，这样就可以避免upsert报错了。目前的处理方式是先关闭upsert，然后报错的时候可以手动在目标端插入对应源端相同_id的文档（从源端捞出来整个文档写入目的端），然后这个错误就可以继续了。这个处理比较繁琐。<br>
 更新：**2.4.16版本开始已经解决这个问题。**
-
-#### Q: 报错：Must run update to shard key field in a multi-statement transaction or with retryWrites: true.
-**A**: 参见[#380](https://github.com/alibaba/MongoShake/issues/380)，未来会通过替换mgo的驱动解决掉
 
 #### Q: 报错：panic: send on closed channel
 **A**: 这个报错本身没有参考意义，一般是别的报错导致这个panic。可以日志往上看一下`[CRIT]`和`[EROR]`的报错日志进行定位。
