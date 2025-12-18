@@ -96,6 +96,13 @@ vinllen@~/code/MongoShake$ curl -s  http://127.0.0.1:9101/conf | python -m json.
     "Version": "improve-2.4.1,6badf6dfa00ebc0fc1a34e4864814733c5849daf,release,go1.10.8,2020-04-03_16:15:00"
 }
 ```
+在2.8.7版本引入了2个全新的监控脚本，需要本地环境有`yq`以及`column`等工具，详情参考[#914](https://github.com/alibaba/MongoShake/issues/914)：
+```
+//Note that they do require some tools to be installed - yq, column, etc but it seems easier to install these than to get python 2 working to use the provided script.
+//For continuous monitoring, you can use watch to re-run every 2 seconds and see the progress updating.
+Usage: mongo-shake-progress.sh <mongo_shake_url>
+Usage: mongo-shake-stats.sh <mongo_shake_url>
+```
 
 ## 1. 全量监控
 &emsp;&emsp;用户可以通过curl对应`full_sync.http_port`值来进行查看，目前提供了以下几个接口：
